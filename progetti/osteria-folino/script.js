@@ -193,6 +193,16 @@ function selezionaFascia(bottone, orario) {
     bottoneSubmit.disabled = false;
 }
 
+// Se il database non risponde la demo resta provabile con orari finti.
+var FASCE_DEMO = [
+    { orario: '19:00', posti_liberi: 12 },
+    { orario: '19:30', posti_liberi: 8 },
+    { orario: '20:00', posti_liberi: 4 },
+    { orario: '20:30', posti_liberi: 0 },
+    { orario: '21:00', posti_liberi: 6 },
+    { orario: '21:30', posti_liberi: 14 }
+];
+
 function caricaFasceOrarie() {
     campoFasciaScelta.value = '';
     bottoneSubmit.disabled = true;
@@ -208,7 +218,7 @@ function caricaFasceOrarie() {
     supabaseClient
         .rpc('posti_disponibili', { giorno: campoData.value })
         .then(function (risposta) {
-            var fasce = risposta.data || [];
+            var fasce = risposta.error ? FASCE_DEMO : (risposta.data || []);
             contenitoreFasce.innerHTML = '';
 
             if (!fasce.length) {

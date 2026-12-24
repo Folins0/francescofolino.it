@@ -66,7 +66,7 @@ var missioniExtra = [
     },
     // 10 Tianwen-1
     {
-        info: "Tianwen significa 'domande al cielo', dal poema classico di Qu Yuan. La missione ha inserito in orbita un satellite, depositato un lander e fatto muovere il rover Zhurong per oltre 1.9 km — tutto al primo tentativo cinese su Marte",
+        info: "Tianwen significa 'domande al cielo', dal poema classico di Qu Yuan. La missione ha inserito in orbita un satellite, depositato un lander e fatto muovere il rover Zhurong per oltre 1.9 km, tutto al primo tentativo cinese su Marte",
         foto: []
     },
     // 11 James Webb

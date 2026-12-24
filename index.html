@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-it="Francesco Folino – Siti web per attività locali a Pisa" data-en="Francesco Folino – Websites for local businesses in Pisa">Francesco Folino – Siti web per attività locali a Pisa</title>
-<meta name="description" data-it-content="Siti web veloci e curati per ristoranti, negozi e professionisti a Pisa, con prenotazioni, WhatsApp e Google Maps integrati. Bozza gratuita della tua homepage prima di decidere." data-en-content="Fast, polished websites for restaurants, shops and professionals in Pisa, with bookings, WhatsApp and Google Maps built in. Get a free homepage mockup before you decide." content="Siti web veloci e curati per ristoranti, negozi e professionisti a Pisa, con prenotazioni, WhatsApp e Google Maps integrati. Bozza gratuita della tua homepage prima di decidere.">
+<title data-it="Francesco Folino | Web &amp; IA" data-en="Francesco Folino | Web &amp; AI">Francesco Folino | Web &amp; IA</title>
+<meta name="description" data-it-content="Siti web, prenotazioni, gestionali e automazioni con l&#x27;IA per professionisti e attività. Disponibile anche per aziende e agenzie che cercano uno sviluppatore web." data-en-content="Websites, booking systems, management tools and AI automation for professionals and businesses. Also available to companies and agencies looking for a web developer." content="Siti web, prenotazioni, gestionali e automazioni con l&#x27;IA per professionisti e attività. Disponibile anche per aziende e agenzie che cercano uno sviluppatore web.">
 <link rel="canonical" href="https://francescofolino.it/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://francescofolino.it/">
 <meta property="og:site_name" content="Francesco Folino">
-<meta property="og:title" content="Francesco Folino – Siti web per attività locali a Pisa">
-<meta property="og:description" content="Siti web che portano clienti, non solo visite: prenotazioni, WhatsApp e Google Maps integrati. Bozza gratuita della tua homepage prima di decidere.">
+<meta property="og:title" content="Francesco Folino | Web &amp; IA">
+<meta property="og:description" content="Siti web, prenotazioni, gestionali e automazioni con l&#x27;IA per professionisti e attività. Disponibile anche per aziende e agenzie che cercano uno sviluppatore web.">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary">
@@ -18,7 +18,7 @@
 <link rel="shortcut icon" href="images/logo.svg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 <script>
   (function () {
     var theme = localStorage.getItem('theme') ||
@@ -67,17 +67,18 @@
   </nav>
 
   <section class="hero-wrap" id="heroWrap">
-    <div class="hero-pin">
+    <div class="hero-pin" id="heroPin">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-text" id="heroText">
         <p class="hero-name">Francesco Folino</p>
-        <h1 data-it="Siti web per attività locali che portano clienti, non solo visite." data-en="Websites that bring local businesses customers, not just visitors.">Siti web per attività locali che portano clienti, non solo visite.</h1>
-        <p class="hero-subtitle" data-it="Realizzo siti veloci e curati per ristoranti, negozi e professionisti, con prenotazioni, WhatsApp e Google Maps integrati. Ti preparo una bozza gratuita della tua homepage prima di decidere." data-en="I build fast, polished websites for restaurants, shops and independent professionals, with bookings, WhatsApp and Google Maps built in. Before you commit to anything, I'll mock up your homepage for free.">Realizzo siti veloci e curati per ristoranti, negozi e professionisti, con prenotazioni, WhatsApp e Google Maps integrati. Ti preparo una bozza gratuita della tua homepage prima di decidere.</p>
+        <h1 data-it="Siti web e gestionali costruiti intorno al tuo lavoro." data-en="Websites and management tools built around the way you work.">Siti web e gestionali costruiti intorno al tuo lavoro.</h1>
+        <p class="hero-subtitle" data-it="Realizzo siti, sistemi di prenotazione e automazioni con l&#x27;IA per professionisti e attività. Collaboro anche con aziende e agenzie che cercano uno sviluppatore web." data-en="I build websites, booking systems and AI automation for professionals and businesses. I also work with companies and agencies looking for a web developer.">Realizzo siti, sistemi di prenotazione e automazioni con l'IA per professionisti e attività. Collaboro anche con aziende e agenzie che cercano uno sviluppatore web.</p>
         <div class="hero-actions">
           <a href="#contatti" class="btn btn-primary" data-it="Richiedi la bozza gratuita" data-en="Get your free mockup">Richiedi la bozza gratuita</a>
           <a href="#progetti" class="btn btn-secondary" data-it="Guarda i progetti" data-en="See my work">Guarda i progetti</a>
         </div>
       </div>
-      <button type="button" class="hero-scroll-hint" id="scrollHint" aria-label="Salta l'introduzione">
+      <button type="button" class="hero-scroll-hint" id="scrollHint" aria-label="Vai ai progetti">
         <span data-it="scorri" data-en="scroll">scorri</span>
         <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -92,14 +93,61 @@
   </section>
 
   <section class="block" id="progetti">
-    <h2 data-it="Progetti" data-en="Projects">Progetti</h2>
-    <p data-it="Clicca su una finestra per aprire il progetto a schermo intero. Premi ✕ per tornare indietro." data-en="Click a window to open the project full-screen. Press ✕ to go back.">Clicca su una finestra per aprire il progetto a schermo intero. Premi ✕ per tornare indietro.</p>
+    <h2 data-it="Esempi di cosa posso realizzare per te" data-en="Examples of what I can build for you">Esempi di cosa posso realizzare per te</h2>
+    <p data-it="Clicca su una finestra per provare la demo. Non serve nessun account." data-en="Click a window to try the demo. No account needed.">Clicca su una finestra per provare la demo. Non serve nessun account.</p>
 
     <div class="project-grid">
-      <div class="project-system">
-        <div class="system-badge">🔗 <span data-it="Sistema collegato: stesso database in tempo reale" data-en="Connected system: shared real-time database">Sistema collegato: stesso database in tempo reale</span></div>
+      <article class="project-system" id="caso-shoganails">
+        <h3 class="case-title">Shoganails <span class="demo-tag" data-it="Demo" data-en="Demo">Demo</span></h3>
+        <p class="case-lead" data-it="Sito di prenotazione e pannello di gestione, progettati sulle esigenze di un vero salone di unghie." data-en="A booking site and management panel, designed around the needs of a real nail salon.">Sito di prenotazione e pannello di gestione, progettati sulle esigenze di un vero salone di unghie.</p>
         <div class="project-system-grid">
-          <div id="sistema-osteria-folino">
+          <div>
+            <div class="browser-card" data-url="progetti/shoganails-demo/index.html" data-title="shoganails">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">shoganails</div>
+              </div>
+              <div class="browser-body">
+                <img src="images/anteprime/shoganails-demo.webp" alt="Anteprima del sito Shoganails" width="960" height="600" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <a class="window-link" href="progetti/shoganails-demo/index.html" target="_blank" rel="noopener" data-it="Apri il sito ↗" data-en="Open the site ↗">Apri il sito ↗</a>
+          </div>
+          <div>
+            <div class="browser-card" data-url="progetti/shoganails-app-demo/index.html" data-title="shoganails · gestione">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">shoganails · gestione</div>
+              </div>
+              <div class="browser-body">
+                <img src="images/anteprime/shoganails-app-demo.webp" alt="Anteprima del pannello Shoganails" width="960" height="600" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <a class="window-link" href="progetti/shoganails-app-demo/index.html" target="_blank" rel="noopener" data-it="Apri il pannello ↗" data-en="Open the panel ↗">Apri il pannello ↗</a>
+          </div>
+        </div>
+        <div class="case-info">
+          <div>
+            <p class="project-problem"><span class="project-problem-label" data-it="Il problema" data-en="The problem">Il problema</span> <span data-it="Appuntamenti presi a mano, tra messaggi e agenda: è facile perdere una richiesta o sovrapporre due clienti." data-en="Appointments taken by hand, between messages and a paper diary: it&#x27;s easy to miss a request or double-book.">Appuntamenti presi a mano, tra messaggi e agenda: è facile perdere una richiesta o sovrapporre due clienti.</span></p>
+            <p class="case-note" data-it="Qui trovi una riproduzione con dati finti. Promemoria, buoni e Google Calendar fanno parte della versione completa." data-en="This is a reproduction with fake data. Reminders, vouchers and Google Calendar are part of the full version.">Qui trovi una riproduzione con dati finti. Promemoria, buoni e Google Calendar fanno parte della versione completa.</p>
+          </div>
+          <div>
+            <p class="project-problem-label" data-it="Cosa fa" data-en="What it does">Cosa fa</p>
+            <ul class="case-features">
+              <li data-it="La cliente sceglie servizio e orario tra quelli liberi" data-en="Clients pick a service and one of the free time slots">La cliente sceglie servizio e orario tra quelli liberi</li>
+              <li data-it="La titolare conferma o rifiuta le richieste dal telefono" data-en="The owner confirms or declines requests from her phone">La titolare conferma o rifiuta le richieste dal telefono</li>
+              <li data-it="Promemoria WhatsApp, buoni regalo e Google Calendar" data-en="WhatsApp reminders, gift vouchers and Google Calendar">Promemoria WhatsApp, buoni regalo e Google Calendar</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="tech-stack"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul>
+      </article>
+
+      <article class="project-system" id="caso-osteria">
+        <h3 class="case-title">Osteria Folino + RistoLive <span class="demo-tag" data-it="Demo" data-en="Demo">Demo</span></h3>
+        <p class="case-lead" data-it="Il sito di un ristorante inventato e l&#x27;app con cui lo staff segue prenotazioni e sala." data-en="The website of a made-up restaurant, and the app its staff use to follow bookings and tables.">Il sito di un ristorante inventato e l'app con cui lo staff segue prenotazioni e sala.</p>
+        <div class="project-system-grid">
+          <div>
             <div class="browser-card" data-url="progetti/osteria-folino/index.html" data-title="osteria-folino">
               <div class="browser-bar">
                 <div class="browser-dots"><span></span><span></span><span></span></div>
@@ -109,35 +157,9 @@
                 <img src="images/anteprime/osteria-folino.webp" alt="Anteprima di Osteria Folino" width="960" height="600" loading="lazy" decoding="async">
               </div>
             </div>
-            <div class="project-meta">
-              <div class="project-title-row">
-                <h3>Osteria Folino <span class="demo-tag" data-it="Progetto dimostrativo" data-en="Demo project">Progetto dimostrativo</span></h3>
-                <div class="feature-info">
-                  <button type="button" class="feature-info-btn" aria-label="Funzionalità" aria-expanded="false">?</button>
-                  <ul class="feature-info-popup">
-                    <li data-it="Prenotazione tavoli online per fasce orarie" data-en="Online table booking by time slot">Prenotazione tavoli online per fasce orarie</li>
-                    <li data-it="Disponibilità posti in tempo reale dal DB" data-en="Real-time seat availability from the DB">Disponibilità posti in tempo reale dal DB</li>
-                    <li data-it="Conferma prenotazione lato utente" data-en="User-side booking confirmation">Conferma prenotazione lato utente</li>
-                    <li data-it="Backend PHP collegato al database di RistoLive" data-en="PHP backend wired to the RistoLive database">Backend PHP collegato al database di RistoLive</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="project-meta-columns">
-                <div class="project-meta-info">
-                  <p data-it="Sito per un ristorante con prenotazioni in tempo reale: fasce orarie e posti disponibili collegati a un database live e a un'app per il gestore dei tavoli." data-en="A restaurant site with real-time bookings: time slots and table availability wired to a live database and a manager app.">Sito per un ristorante con prenotazioni in tempo reale: fasce orarie e posti disponibili collegati a un database live e a un'app per il gestore dei tavoli.</p>
-                  <p class="project-problem"><span class="project-problem-label" data-it="Problema risolto" data-en="Problem solved">Problema risolto</span> <span data-it="Un ristorante che perde prenotazioni al telefono: sito con prenotazione online e pannello per gestire tavoli e coperti." data-en="A restaurant losing bookings over the phone: a site with online booking, plus a panel to manage tables and covers.">Un ristorante che perde prenotazioni al telefono: sito con prenotazione online e pannello per gestire tavoli e coperti.</span></p>
-                  <ul class="tech-stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li></ul>
-                </div>
-                <div class="project-meta-actions">
-                  <p class="project-stat" data-it="Prenotazioni sincronizzate in tempo reale su un database condiviso con RistoLive." data-en="Bookings synced in real time on a database shared with RistoLive.">Prenotazioni sincronizzate in tempo reale su un database condiviso con RistoLive.</p>
-                  <a class="system-link" href="#sistema-ristolive" data-it="🔗 Collegato a RistoLive ↓" data-en="🔗 Connected to RistoLive ↓">🔗 Collegato a RistoLive ↓</a>
-                  <a href="progetti/osteria-folino/index.html" target="_blank" rel="noopener" data-it="Apri in una nuova scheda ↗" data-en="Open in a new tab ↗">Apri in una nuova scheda ↗</a>
-                </div>
-              </div>
-            </div>
+            <a class="window-link" href="progetti/osteria-folino/index.html" target="_blank" rel="noopener" data-it="Apri il sito ↗" data-en="Open the site ↗">Apri il sito ↗</a>
           </div>
-
-          <div id="sistema-ristolive">
+          <div>
             <div class="browser-card" data-url="progetti/ristolive/index.html" data-title="ristolive">
               <div class="browser-bar">
                 <div class="browser-dots"><span></span><span></span><span></span></div>
@@ -147,119 +169,64 @@
                 <img src="images/anteprime/ristolive.webp" alt="Anteprima di RistoLive" width="960" height="600" loading="lazy" decoding="async">
               </div>
             </div>
-            <div class="project-meta">
-              <div class="project-title-row">
-                <h3>RistoLive</h3>
-                <div class="feature-info">
-                  <button type="button" class="feature-info-btn" aria-label="Funzionalità" aria-expanded="false">?</button>
-                  <ul class="feature-info-popup">
-                    <li data-it="Dashboard di gestione tavoli in tempo reale" data-en="Real-time table management dashboard">Dashboard di gestione tavoli in tempo reale</li>
-                    <li data-it="Vista prenotazioni sincronizzata con Osteria Folino" data-en="Bookings view synced with Osteria Folino">Vista prenotazioni sincronizzata con Osteria Folino</li>
-                    <li data-it="Piatto del mese pubblicato direttamente sul sito" data-en="Dish of the month published straight to the site">Piatto del mese pubblicato direttamente sul sito</li>
-                    <li data-it="Aggiornamenti live tramite lo stesso database" data-en="Live updates through the same database">Aggiornamenti live tramite lo stesso database</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="project-meta-columns">
-                <div class="project-meta-info">
-                  <p data-it="App per il gestore di un ristorante: tavoli e prenotazioni in tempo reale, collegata allo stesso database di Osteria Folino. I dati di questa demo sono finti." data-en="An app for restaurant staff: real-time tables and reservations, wired to the same database as Osteria Folino. The data in this demo is fake.">App per il gestore di un ristorante: tavoli e prenotazioni in tempo reale, collegata allo stesso database di Osteria Folino. I dati di questa demo sono finti.</p>
-                  <ul class="tech-stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li></ul>
-                </div>
-                <div class="project-meta-actions">
-                  <p class="project-stat" data-it="Gestisce tavoli e prenotazioni in tempo reale sullo stesso database di Osteria Folino." data-en="Manages tables and bookings in real time on the same database as Osteria Folino.">Gestisce tavoli e prenotazioni in tempo reale sullo stesso database di Osteria Folino.</p>
-                  <p class="project-hint" data-it="Demo: prova a confermare una prenotazione o a guardare la sala, nessun account richiesto." data-en="Demo: try confirming a booking or checking the floor plan, no account needed.">Demo: prova a confermare una prenotazione o a guardare la sala, nessun account richiesto.</p>
-                  <a class="system-link" href="#sistema-osteria-folino" data-it="🔗 Collegato a Osteria Folino ↑" data-en="🔗 Connected to Osteria Folino ↑">🔗 Collegato a Osteria Folino ↑</a>
-                  <a href="progetti/ristolive/index.html" target="_blank" rel="noopener" data-it="Apri in una nuova scheda ↗" data-en="Open in a new tab ↗">Apri in una nuova scheda ↗</a>
-                </div>
-              </div>
-            </div>
+            <a class="window-link" href="progetti/ristolive/index.html" target="_blank" rel="noopener" data-it="Apri l'app dello staff ↗" data-en="Open the staff app ↗">Apri l'app dello staff ↗</a>
           </div>
         </div>
-      </div>
-
-      <div class="project-system">
-        <div class="system-badge">🔗 <span data-it="Sistema collegato: stesso prodotto, sito pubblico e pannello gestionale" data-en="Connected system: same product, public site and management panel">Sistema collegato: stesso prodotto, sito pubblico e pannello gestionale</span></div>
-        <div class="project-system-grid">
-          <div id="sistema-shoganails-sito">
-            <div class="browser-card" data-url="progetti/shoganails-demo/index.html" data-title="shoganails">
-              <div class="browser-bar">
-                <div class="browser-dots"><span></span><span></span><span></span></div>
-                <div class="browser-url">shoganails</div>
-              </div>
-              <div class="browser-body">
-                <img src="images/anteprime/shoganails-demo.webp" alt="Anteprima di Shoganails" width="960" height="600" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="project-meta">
-              <div class="project-title-row">
-                <h3>Shoganails</h3>
-                <div class="feature-info">
-                  <button type="button" class="feature-info-btn" aria-label="Funzionalità" aria-expanded="false">?</button>
-                  <ul class="feature-info-popup">
-                    <li data-it="Prenotazione online con slot liberi in tempo reale" data-en="Online booking with real-time free slots">Prenotazione online con slot liberi in tempo reale</li>
-                    <li data-it="Galleria foto del salone" data-en="Salon photo gallery">Galleria foto del salone</li>
-                    <li data-it="Servizi e prezzi sempre aggiornati" data-en="Services and prices always up to date">Servizi e prezzi sempre aggiornati</li>
-                    <li data-it="Backend Supabase con Row Level Security" data-en="Supabase backend with Row Level Security">Backend Supabase con Row Level Security</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="project-meta-columns">
-                <div class="project-meta-info">
-                  <p data-it="Sito di prenotazione per un salone di unghie: le clienti scelgono il servizio e prenotano online." data-en="A booking site for a nail salon: clients pick a service and book online.">Sito di prenotazione per un salone di unghie: le clienti scelgono il servizio e prenotano online.</p>
-                  <p class="project-problem"><span class="project-problem-label" data-it="Problema risolto" data-en="Problem solved">Problema risolto</span> <span data-it="Un centro unghie che gestisce gli appuntamenti a mano: prenotazione online e pannello gestionale per servizi e orari." data-en="A nail salon juggling appointments by hand: online booking, plus a management panel for services and opening hours.">Un centro unghie che gestisce gli appuntamenti a mano: prenotazione online e pannello gestionale per servizi e orari.</span></p>
-                  <ul class="tech-stack"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul>
-                </div>
-                <div class="project-meta-actions">
-                  <p class="project-stat" data-it="Salone in attività reale — questa è una riproduzione demo, dati finti." data-en="Real working salon — this is a demo reproduction with fake data.">Salone in attività reale — questa è una riproduzione demo, dati finti.</p>
-                  <a class="system-link" href="#sistema-shoganails-app" data-it="🔗 Collegato al pannello gestionale ↓" data-en="🔗 Connected to the management panel ↓">🔗 Collegato al pannello gestionale ↓</a>
-                  <a href="progetti/shoganails-demo/index.html" target="_blank" rel="noopener" data-it="Apri in una nuova scheda ↗" data-en="Open in a new tab ↗">Apri in una nuova scheda ↗</a>
-                </div>
-              </div>
-            </div>
+        <div class="case-info">
+          <div>
+            <p class="project-problem"><span class="project-problem-label" data-it="Il problema" data-en="The problem">Il problema</span> <span data-it="Le prenotazioni arrivano al telefono nelle ore di punta, proprio quando nessuno può rispondere." data-en="Bookings come in by phone at peak hours, exactly when nobody can answer.">Le prenotazioni arrivano al telefono nelle ore di punta, proprio quando nessuno può rispondere.</span></p>
+            <p class="case-note" data-it="Progetto dimostrativo: i dati sono finti, le due demo si provano separatamente e nessuna prenotazione viene salvata." data-en="Demo project: the data is fake, the two demos run separately and no booking is saved.">Progetto dimostrativo: i dati sono finti, le due demo si provano separatamente e nessuna prenotazione viene salvata.</p>
           </div>
-
-          <div id="sistema-shoganails-app">
-            <div class="browser-card" data-url="progetti/shoganails-app-demo/index.html" data-title="shoganails-gestione">
-              <div class="browser-bar">
-                <div class="browser-dots"><span></span><span></span><span></span></div>
-                <div class="browser-url">shoganails · gestione</div>
-              </div>
-              <div class="browser-body">
-                <img src="images/anteprime/shoganails-app-demo.webp" alt="Anteprima di Shoganails gestione" width="960" height="600" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="project-meta">
-              <div class="project-title-row">
-                <h3>Shoganails · Gestione</h3>
-                <div class="feature-info">
-                  <button type="button" class="feature-info-btn" aria-label="Funzionalità" aria-expanded="false">?</button>
-                  <ul class="feature-info-popup">
-                    <li data-it="Richieste di prenotazione in tempo reale" data-en="Real-time booking requests">Richieste di prenotazione in tempo reale</li>
-                    <li data-it="Calendario delle prenotazioni confermate" data-en="Calendar of confirmed bookings">Calendario delle prenotazioni confermate</li>
-                    <li data-it="Orari di lavoro inseriti dalla titolare, slot prenotabili aggiornati" data-en="Working hours set by the owner, bookable slots updated">Orari di lavoro inseriti dalla titolare, slot prenotabili aggiornati</li>
-                    <li data-it="Notifiche push per le nuove richieste, anche ad app chiusa" data-en="Push notifications for new requests, even with the app closed">Notifiche push per le nuove richieste, anche ad app chiusa</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="project-meta-columns">
-                <div class="project-meta-info">
-                  <p data-it="Pannello per la titolare del salone: gestisce richieste, calendario, orari di lavoro e foto del sito. PWA installabile sul telefono." data-en="A panel for the salon owner: handles requests, the calendar, working hours and the site's photos. Installable as a PWA on the phone.">Pannello per la titolare del salone: gestisce richieste, calendario, orari di lavoro e foto del sito. PWA installabile sul telefono.</p>
-                  <ul class="tech-stack"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul>
-                </div>
-                <div class="project-meta-actions">
-                  <p class="project-stat" data-it="Gestisce richieste, calendario e turni in produzione — questa è una riproduzione demo, dati finti." data-en="Manages requests, calendar and shifts in production — this is a demo reproduction with fake data.">Gestisce richieste, calendario e turni in produzione — questa è una riproduzione demo, dati finti.</p>
-                  <p class="project-hint" data-it="Demo: prova a confermare/rifiutare una richiesta o a inserire i tuoi orari di lavoro, nessun account richiesto." data-en="Demo: try confirming/rejecting a request or setting your working hours, no account needed.">Demo: prova a confermare/rifiutare una richiesta o a inserire i tuoi orari di lavoro, nessun account richiesto.</p>
-                  <a class="system-link" href="#sistema-shoganails-sito" data-it="🔗 Collegato al sito ↑" data-en="🔗 Connected to the site ↑">🔗 Collegato al sito ↑</a>
-                  <a href="progetti/shoganails-app-demo/index.html" target="_blank" rel="noopener" data-it="Apri in una nuova scheda ↗" data-en="Open in a new tab ↗">Apri in una nuova scheda ↗</a>
-                </div>
-              </div>
-            </div>
+          <div>
+            <p class="project-problem-label" data-it="Cosa fa" data-en="What it does">Cosa fa</p>
+            <ul class="case-features">
+              <li data-it="Prenotazione online per data, orario e numero di persone" data-en="Online booking by date, time and party size">Prenotazione online per data, orario e numero di persone</li>
+              <li data-it="Vista della sala e delle prenotazioni per lo staff" data-en="Floor plan and bookings view for the staff">Vista della sala e delle prenotazioni per lo staff</li>
+              <li data-it="Piatto del mese da mostrare sul sito" data-en="A dish of the month to feature on the site">Piatto del mese da mostrare sul sito</li>
+            </ul>
           </div>
         </div>
-      </div>
+        <ul class="tech-stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li></ul>
+      </article>
+
+      <article class="project-system" id="caso-merlin">
+        <h3 class="case-title">Merlin <span class="demo-tag" data-it="In sviluppo" data-en="In development">In sviluppo</span></h3>
+        <p class="case-lead" data-it="Il mio assistente IA personale. Gli scrivo da Telegram o da una web app, e lui affida ogni richiesta all&#x27;agente giusto." data-en="My personal AI assistant. I message it from Telegram or a web app, and it hands each request to the right agent.">Il mio assistente IA personale. Gli scrivo da Telegram o da una web app, e lui affida ogni richiesta all'agente giusto.</p>
+        <div class="flow">
+          <div class="flow-step">
+            <p class="flow-label" data-it="Io chiedo" data-en="I ask">Io chiedo</p>
+            <ul class="flow-chips"><li>Telegram</li><li>Web app</li></ul>
+          </div>
+          <div class="flow-step flow-core">
+            <p class="flow-label" data-it="Merlin smista" data-en="Merlin routes">Merlin smista</p>
+            <p data-it="Capisce la richiesta e sceglie l&#x27;agente" data-en="Understands the request and picks the agent">Capisce la richiesta e sceglie l'agente</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-label" data-it="Gli agenti lavorano" data-en="The agents work">Gli agenti lavorano</p>
+            <ul class="flow-chips"><li data-it="Email" data-en="Email">Email</li><li data-it="Calendario" data-en="Calendar">Calendario</li><li data-it="Note" data-en="Notes">Note</li><li data-it="Ricerca web" data-en="Web search">Ricerca web</li><li data-it="Memoria" data-en="Memory">Memoria</li><li data-it="Controllo del PC" data-en="PC control">Controllo del PC</li><li data-it="Sviluppo software" data-en="Software development">Sviluppo software</li></ul>
+          </div>
+        </div>
+        <div class="case-info">
+          <div>
+            <p class="project-problem"><span class="project-problem-label" data-it="Chi decide" data-en="Who decides">Chi decide</span> <span data-it="L&#x27;IA prepara e propone. Le azioni rischiose partono solo dopo la mia conferma." data-en="The AI prepares and suggests. Risky actions only run after I confirm them.">L'IA prepara e propone. Le azioni rischiose partono solo dopo la mia conferma.</span></p>
+            <p class="case-note" data-it="Progetto personale, non ancora provabile online. In arrivo: domotica, social, telefonate, visione e un robot stampato in 3D." data-en="A personal project, not available to try online yet. Coming next: home automation, social media, phone calls, vision and a 3D-printed robot.">Progetto personale, non ancora provabile online. In arrivo: domotica, social, telefonate, visione e un robot stampato in 3D.</p>
+          </div>
+          <div>
+            <p class="project-problem-label" data-it="Cosa fa oggi" data-en="What it does today">Cosa fa oggi</p>
+            <ul class="case-features">
+              <li data-it="Capisce i messaggi di testo e, su Telegram, anche i vocali" data-en="Understands text messages and, on Telegram, voice messages too">Capisce i messaggi di testo e, su Telegram, anche i vocali</li>
+              <li data-it="Gestisce email, calendario e note, e cerca sul web" data-en="Handles email, calendar and notes, and searches the web">Gestisce email, calendario e note, e cerca sul web</li>
+              <li data-it="Ricorda le conversazioni e ciò che gli chiedo di salvare" data-en="Remembers conversations and whatever I ask it to save">Ricorda le conversazioni e ciò che gli chiedo di salvare</li>
+              <li data-it="Sul mio PC apre app, trova file ed esegue backup" data-en="On my PC it opens apps, finds files and runs backups">Sul mio PC apre app, trova file ed esegue backup</li>
+              <li data-it="Una squadra di agenti scrive e testa codice" data-en="A team of agents writes and tests code">Una squadra di agenti scrive e testa codice</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="tech-stack"><li>n8n</li><li>Python</li><li>FastAPI</li><li>DeepSeek</li><li>PostgreSQL</li><li>Qdrant</li><li>Docker</li></ul>
+      </article>
     </div>
 
-    <h3 class="subsection-title" data-it="Progetti personali" data-en="Personal projects">Progetti personali</h3>
+    <h3 class="subsection-title" data-it="Un altro progetto personale" data-en="Another personal project">Un altro progetto personale</h3>
     <div class="project-grid compact">
       <div>
         <div class="browser-card" data-url="progetti/astronaviga/index.html" data-title="astronaviga">
@@ -289,50 +256,19 @@
           <a href="progetti/astronaviga/index.html" target="_blank" rel="noopener" data-it="Apri in una nuova scheda ↗" data-en="Open in a new tab ↗">Apri in una nuova scheda ↗</a>
         </div>
       </div>
-
-      <div>
-        <div class="browser-card" data-url="progetti/Teampreview/index.html" data-title="teampreview">
-          <div class="browser-bar">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">teampreview</div>
-          </div>
-          <div class="browser-body">
-            <img src="images/anteprime/teampreview.webp" alt="Anteprima di TeamPreview" width="960" height="600" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="project-meta">
-          <div class="project-title-row">
-            <h3>TeamPreview</h3>
-            <div class="feature-info">
-              <button type="button" class="feature-info-btn" aria-label="Funzionalità" aria-expanded="false">?</button>
-              <ul class="feature-info-popup">
-                <li data-it="Ricerca Pokémon in tempo reale tramite PokéAPI" data-en="Real-time Pokémon search via PokéAPI">Ricerca Pokémon in tempo reale tramite PokéAPI</li>
-                <li data-it="Roster a 6 slot con sprite, tipi e stat base" data-en="6-slot roster with sprite, types and base stats">Roster a 6 slot con sprite, tipi e stat base</li>
-                <li data-it="Badge tipo colorati in stile VGC competitivo" data-en="Color-coded type badges, competitive VGC style">Badge tipo colorati in stile VGC competitivo</li>
-                <li data-it="Fase 1: stato in memoria, nessun salvataggio" data-en="Phase 1: in-memory state, no persistence yet">Fase 1: stato in memoria, nessun salvataggio</li>
-              </ul>
-            </div>
-          </div>
-          <div class="dev-badge">🚧 <span data-it="Sito ancora in fase di sviluppo" data-en="Site still under development">Sito ancora in fase di sviluppo</span></div>
-          <p data-it="Team builder per Pokémon Champions VGC: cerca un Pokémon su PokéAPI e aggiungilo al roster per controllarne tipi e stat base." data-en="A team builder for Pokémon Champions VGC: search a Pokémon on PokéAPI and add it to your roster to check its types and base stats.">Team builder per Pokémon Champions VGC: cerca un Pokémon su PokéAPI e aggiungilo al roster per controllarne tipi e stat base.</p>
-          <ul class="tech-stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <a href="progetti/Teampreview/index.html" target="_blank" rel="noopener" data-it="Apri in una nuova scheda ↗" data-en="Open in a new tab ↗">Apri in una nuova scheda ↗</a>
-        </div>
-      </div>
     </div>
   </section>
 
   <section class="block" id="servizi">
     <h2 data-it="Servizi" data-en="Services">Servizi</h2>
-    <p data-it="Sviluppo siti e strumenti su misura per piccole attività." data-en="Custom websites and tools for small businesses.">Sviluppo siti e strumenti su misura per piccole attività.</p>
+    <p data-it="Dal sito che ti presenta al gestionale che ti fa risparmiare tempo." data-en="From the website that introduces you to the management tool that saves you time.">Dal sito che ti presenta al gestionale che ti fa risparmiare tempo.</p>
 
     <div class="service-grid">
       <div class="service-card">
         <h3 data-it="Sito per la tua attività" data-en="A website for your business">Sito per la tua attività</h3>
         <p data-it="Un sito professionale, ottimizzato per smartphone e per Google, con WhatsApp, Google Maps e collegamento alle prenotazioni (anche alle piattaforme che usi già)." data-en="A professional website built for phones and for Google, with WhatsApp, Google Maps and a link to your bookings, including any platform you already use.">Un sito professionale, ottimizzato per smartphone e per Google, con WhatsApp, Google Maps e collegamento alle prenotazioni (anche alle piattaforme che usi già).</p>
-        <ul class="tech-stack"><li>Next.js</li><li>Supabase</li><li>SEO locale</li></ul>
-        <!-- PREZZO PLACEHOLDER: indicativo, da confermare -->
-        <p class="service-price" data-it="a partire da €800" data-en="starting at €800">a partire da €800</p>
+        <ul class="tech-stack"><li>Next.js</li><li>Supabase</li><li>SEO</li></ul>
+        <p class="service-price" data-it="Preventivo gratuito" data-en="Free quote">Preventivo gratuito</p>
         <button type="button" class="service-cta" data-service="Sito per la tua attività" data-it="Richiedi info" data-en="Request info">Richiedi info</button>
       </div>
 
@@ -340,19 +276,26 @@
         <h3 data-it="Pannello gestionale su misura" data-en="Custom management panel">Pannello gestionale su misura</h3>
         <p data-it="Dashboard per gestire prenotazioni, calendario, notifiche e dati in tempo reale, collegata al sito pubblico." data-en="A dashboard to manage bookings, calendar, notifications and real-time data, connected to the public website.">Dashboard per gestire prenotazioni, calendario, notifiche e dati in tempo reale, collegata al sito pubblico.</p>
         <ul class="tech-stack"><li>Next.js</li><li>TypeScript</li><li>Supabase</li></ul>
-        <!-- PREZZO PLACEHOLDER: indicativo, da confermare -->
-        <p class="service-price" data-it="a partire da €600" data-en="starting at €600">a partire da €600</p>
+        <p class="service-price" data-it="Preventivo gratuito" data-en="Free quote">Preventivo gratuito</p>
         <button type="button" class="service-cta" data-service="Pannello gestionale su misura" data-it="Richiedi info" data-en="Request info">Richiedi info</button>
       </div>
 
       <div class="service-card">
-        <h3 data-it="Automazioni IA per attività locali" data-en="AI automation for local businesses">Automazioni IA per attività locali</h3>
+        <h3 data-it="Automazioni con l'IA" data-en="AI automation">Automazioni con l'IA</h3>
         <p data-it="Meno tempo al telefono e sulle email: risposte automatiche alle domande frequenti dei clienti, promemoria degli appuntamenti, lettura di ordini, fatture e documenti." data-en="Less time on the phone and in your inbox: automatic answers to customers' common questions, appointment reminders, and reading orders, invoices and documents for you.">Meno tempo al telefono e sulle email: risposte automatiche alle domande frequenti dei clienti, promemoria degli appuntamenti, lettura di ordini, fatture e documenti.</p>
-        <ul class="tech-stack"><li>Anthropic API</li><li>Next.js</li><li>Python</li></ul>
-        <!-- PREZZO PLACEHOLDER: indicativo, da confermare -->
-        <p class="service-price" data-it="a partire da €400" data-en="starting at €400">a partire da €400</p>
-        <button type="button" class="service-cta" data-service="Automazioni IA per attività locali" data-it="Richiedi info" data-en="Request info">Richiedi info</button>
+        <ul class="tech-stack"><li data-it="API di IA" data-en="AI APIs">API di IA</li><li>Next.js</li><li>Python</li></ul>
+        <a class="service-example" href="#caso-merlin" data-it="Un esempio: Merlin ↑" data-en="An example: Merlin ↑">Un esempio: Merlin ↑</a>
+        <p class="service-price" data-it="Preventivo gratuito" data-en="Free quote">Preventivo gratuito</p>
+        <button type="button" class="service-cta" data-service="Automazioni con l'IA" data-it="Richiedi info" data-en="Request info">Richiedi info</button>
       </div>
+    </div>
+
+    <div class="service-teams">
+      <div>
+        <h3 data-it="Sei un'azienda o un'agenzia?" data-en="Are you a company or an agency?">Sei un'azienda o un'agenzia?</h3>
+        <p data-it="Posso affiancare il tuo team su un progetto o seguirne una parte: interfacce in React e Next.js, database Supabase, integrazione di API e funzioni IA." data-en="I can join your team on a project or take care of one part of it: React and Next.js interfaces, Supabase databases, API integrations and AI features.">Posso affiancare il tuo team su un progetto o seguirne una parte: interfacce in React e Next.js, database Supabase, integrazione di API e funzioni IA.</p>
+      </div>
+      <button type="button" class="service-cta" data-service="Collaborazione con azienda o agenzia" data-it="Parliamone" data-en="Get in touch">Parliamone</button>
     </div>
   </section>
 
@@ -361,7 +304,7 @@
     <ol class="steps">
       <li>
         <h3 data-it="Chiamata gratuita (20 min)" data-en="Free call (20 min)">Chiamata gratuita (20 min)</h3>
-        <p data-it="Capisco la tua attività e cosa ti serve." data-en="I get to know your business and what you actually need.">Capisco la tua attività e cosa ti serve.</p>
+        <p data-it="Mi racconti come lavori e cosa ti serve." data-en="You tell me how you work and what you need.">Mi racconti come lavori e cosa ti serve.</p>
       </li>
       <li>
         <h3 data-it="Bozza in 5 giorni" data-en="Mockup in 5 days">Bozza in 5 giorni</h3>
@@ -384,7 +327,7 @@
 
   <section class="block" id="chi-sono">
     <h2 data-it="Chi sono" data-en="About me">Chi sono</h2>
-    <p data-it="Sono Francesco, sviluppatore web a Pisa. Unisco programmazione e comunicazione: costruisco siti che funzionano tecnicamente e che spiegano bene cosa fai. Lavoro con Next.js, Supabase e strumenti di intelligenza artificiale, quindi consegno in tempi rapidi senza rinunciare alla qualità." data-en="I'm Francesco, a web developer based in Pisa. I combine coding with communication: I build sites that work properly under the hood and explain clearly what you do. I work with Next.js, Supabase and AI tools, so I can deliver quickly without cutting corners.">Sono Francesco, sviluppatore web a Pisa. Unisco programmazione e comunicazione: costruisco siti che funzionano tecnicamente e che spiegano bene cosa fai. Lavoro con Next.js, Supabase e strumenti di intelligenza artificiale, quindi consegno in tempi rapidi senza rinunciare alla qualità.</p>
+    <p data-it="Sono Francesco, sviluppatore web. Vivo a Pisa e lavoro anche a distanza, in tutta Italia. Parto da come lavori ogni giorno e costruisco strumenti semplici da usare: siti, prenotazioni, gestionali e automazioni con l&#x27;IA. Unisco programmazione e comunicazione, così il risultato funziona bene e spiega chiaramente cosa fai." data-en="I&#x27;m Francesco, a web developer. I live in Pisa and also work remotely. I start from how you work every day and build tools that are simple to use: websites, bookings, management panels and AI automation. I combine coding with communication, so the result works well and explains clearly what you do.">Sono Francesco, sviluppatore web. Vivo a Pisa e lavoro anche a distanza, in tutta Italia. Parto da come lavori ogni giorno e costruisco strumenti semplici da usare: siti, prenotazioni, gestionali e automazioni con l'IA. Unisco programmazione e comunicazione, così il risultato funziona bene e spiega chiaramente cosa fai.</p>
     <ul class="skills" aria-label="Competenze">
       <li>Next.js</li>
       <li>React</li>
@@ -421,12 +364,12 @@
   </section>
 
   <section class="block" id="contatti">
-    <h2 data-it="Richiedi la tua bozza gratuita" data-en="Get your free mockup">Richiedi la tua bozza gratuita</h2>
-    <p data-it="Raccontami in due righe la tua attività: ti rispondo entro 24 ore." data-en="Tell me about your business in a couple of lines: I'll get back to you within 24 hours.">Raccontami in due righe la tua attività: ti rispondo entro 24 ore.</p>
+    <h2 data-it="Parliamo del tuo progetto" data-en="Let&#x27;s talk about your project">Parliamo del tuo progetto</h2>
+    <p data-it="Raccontami in due righe cosa ti serve: ti rispondo entro 24 ore. Se è un sito, la bozza della homepage è gratuita." data-en="Tell me what you need in a couple of lines: I&#x27;ll get back to you within 24 hours. If it&#x27;s a website, the homepage mockup is free.">Raccontami in due righe cosa ti serve: ti rispondo entro 24 ore. Se è un sito, la bozza della homepage è gratuita.</p>
 
     <!-- Formspree: form statico senza backend proprio, endpoint collegato a francescofolino01@gmail.com -->
     <form id="contattiForm" class="services-form" action="https://formspree.io/f/mjgnwqyq" method="POST" novalidate>
-      <input type="hidden" name="_subject" value="Nuova richiesta bozza – francescofolino.it">
+      <input type="hidden" name="_subject" value="Nuova richiesta da francescofolino.it">
       <input type="hidden" name="servizio" id="servizioTipo" value="">
       <!-- honeypot anti-spam: Formspree scarta gli invii con _gotcha compilato -->
       <div class="hp" aria-hidden="true">
@@ -442,7 +385,7 @@
         <input type="email" id="formEmail" name="email" autocomplete="email" required>
       </div>
       <div class="form-row">
-        <label for="formAttivita" data-it="Nome dell'attività" data-en="Business name">Nome dell'attività</label>
+        <label for="formAttivita" data-it="Attività, azienda o agenzia" data-en="Business, company or agency">Attività, azienda o agenzia</label>
         <input type="text" id="formAttivita" name="attivita" autocomplete="organization" required>
       </div>
       <div class="form-row">
@@ -453,6 +396,7 @@
         <label for="formMsg" data-it="Messaggio (facoltativo)" data-en="Message (optional)">Messaggio (facoltativo)</label>
         <textarea id="formMsg" name="message" rows="4"></textarea>
       </div>
+      <p class="form-privacy"><span data-it="Uso questi dati solo per risponderti." data-en="I only use this data to reply to you.">Uso questi dati solo per risponderti.</span> <a href="privacy.html" data-it="Informativa privacy" data-en="Privacy policy">Informativa privacy</a></p>
       <button type="submit" class="form-submit" data-it="Invia la richiesta" data-en="Send request">Invia la richiesta</button>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
@@ -462,6 +406,7 @@
     <ul class="contact-links">
       <li><a href="mailto:francescofolino01@gmail.com">francescofolino01@gmail.com</a></li>
       <li><a href="https://github.com/Folins0" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
     </ul>
     <p class="copyright">&copy; 2026 Francesco Folino</p>
   </footer>
@@ -481,55 +426,24 @@
 
 <script>
   const wrap = document.getElementById('heroWrap');
-  const doorLeft = document.getElementById('doorLeft');
-  const doorRight = document.getElementById('doorRight');
-  const heroText = document.getElementById('heroText');
   const scrollHint = document.getElementById('scrollHint');
-  const siteNav = document.getElementById('siteNav');
   const fabCta = document.getElementById('fabCta');
   const contatti = document.getElementById('contatti');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
-
+  // l'apertura delle ante è solo CSS: parte da sola e non richiede scroll
   function update() {
-    const rect = wrap.getBoundingClientRect();
-    const scrollable = rect.height - window.innerHeight;
-    const progress = clamp01(-rect.top / scrollable);
-
-    if (reduceMotion) {
-      doorLeft.style.transform = 'translateX(-110%)';
-      doorRight.style.transform = 'translateX(110%)';
-      heroText.style.opacity = 1;
-      scrollHint.style.opacity = 0;
-    } else {
-      const openT = clamp01((progress - 0.03) / 0.97);
-      const angle = openT * 115;
-      const slide = openT * 15;
-
-      doorLeft.style.transform  = `rotateY(${-angle}deg) translateX(${-slide}vw)`;
-      doorRight.style.transform = `rotateY(${angle}deg) translateX(${slide}vw)`;
-      doorLeft.style.opacity = doorRight.style.opacity = 1 - clamp01((openT - 0.75) / 0.25);
-
-      heroText.style.opacity = clamp01((openT - 0.35) / 0.4);
-      scrollHint.style.opacity = 1 - clamp01(progress * 4);
-    }
-    // l'hint invisibile non deve coprire i pulsanti dell'hero
-    scrollHint.style.visibility = scrollHint.style.opacity === '0' ? 'hidden' : '';
-
-    siteNav.classList.toggle('visible', progress > 0.7);
+    const oltreHero = wrap.getBoundingClientRect().bottom < window.innerHeight * 0.4;
     // pulsante fisso mobile: dopo l'hero e finché il form non è in vista
-    fabCta.classList.toggle('visible', progress > 0.7 && contatti.getBoundingClientRect().top > window.innerHeight);
+    fabCta.classList.toggle('visible', oltreHero && contatti.getBoundingClientRect().top > window.innerHeight);
   }
 
   document.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
   window.addEventListener('resize', () => requestAnimationFrame(update));
   update();
 
-  // clic sull'hint "scorri": salta lo scroll manuale, apre le ante da sola
   scrollHint.addEventListener('click', () => {
-    const target = wrap.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+    document.getElementById('progetti').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
   // menu hamburger mobile
@@ -584,7 +498,7 @@
         revealIO.unobserve(entry.target);
       }
     }), { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('section.block > h2, section.block > p, .project-system, .subsection-title, .project-grid.compact > div, .service-card, .steps li, .skills, .faq details, #contattiForm').forEach(el => {
+    document.querySelectorAll('section.block > h2, section.block > p, .project-system, .subsection-title, .project-grid.compact > div, .service-card, .service-teams, .steps li, .skills, .faq details, #contattiForm').forEach(el => {
       const siblings = el.matches('.service-card, .steps li, .project-grid.compact > div, .faq details') ? [...el.parentElement.children] : [el];
       el.style.setProperty('--reveal-delay', `${siblings.indexOf(el) * 80}ms`);
       el.classList.add('reveal');
@@ -634,6 +548,28 @@
   });
   document.addEventListener('click', closeFeatureInfos);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFeatureInfos(); });
+
+  // hero: il bagliore segue il puntatore (solo mouse)
+  const heroPin = document.getElementById('heroPin');
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    heroPin.addEventListener('pointermove', e => {
+      const r = heroPin.getBoundingClientRect();
+      heroPin.style.setProperty('--gx', ((e.clientX - r.left) / r.width - .5) * r.width * .6 + 'px');
+      heroPin.style.setProperty('--gy', ((e.clientY - r.top) / r.height - .5) * r.height * .5 + 'px');
+    }, { passive: true });
+  }
+
+  // menu: sottolinea la sezione che si sta leggendo
+  if ('IntersectionObserver' in window) {
+    const navLinks = [...navList.querySelectorAll('a')];
+    const sezioneIO = new IntersectionObserver(entries => entries.forEach(entry => {
+      const link = navLinks.find(a => a.hash === '#' + entry.target.id);
+      if (!link) return;
+      if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }), { rootMargin: '-45% 0px -55% 0px' });
+    document.querySelectorAll('section.block').forEach(el => sezioneIO.observe(el));
+  }
 
   // servizi: CTA "Richiedi info" annota il servizio (campo nascosto) e scorre al form
   const contattiForm = document.getElementById('contattiForm');
