@@ -18,7 +18,7 @@
 <link rel="shortcut icon" href="images/logo.svg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>
   (function () {
     var theme = localStorage.getItem('theme') ||
@@ -188,9 +188,45 @@
         </div>
         <ul class="tech-stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li></ul>
       </article>
+
+      <article class="project-system" id="caso-merlin">
+        <h3 class="case-title">Merlin <span class="demo-tag" data-it="In sviluppo" data-en="In development">In sviluppo</span></h3>
+        <p class="case-lead" data-it="Il mio assistente IA personale. Gli scrivo da Telegram o da una web app, e lui affida ogni richiesta all&#x27;agente giusto." data-en="My personal AI assistant. I message it from Telegram or a web app, and it hands each request to the right agent.">Il mio assistente IA personale. Gli scrivo da Telegram o da una web app, e lui affida ogni richiesta all'agente giusto.</p>
+        <div class="flow">
+          <div class="flow-step">
+            <p class="flow-label" data-it="Io chiedo" data-en="I ask">Io chiedo</p>
+            <ul class="flow-chips"><li>Telegram</li><li>Web app</li></ul>
+          </div>
+          <div class="flow-step flow-core">
+            <p class="flow-label" data-it="Merlin smista" data-en="Merlin routes">Merlin smista</p>
+            <p data-it="Capisce la richiesta e sceglie l&#x27;agente" data-en="Understands the request and picks the agent">Capisce la richiesta e sceglie l'agente</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-label" data-it="Gli agenti lavorano" data-en="The agents work">Gli agenti lavorano</p>
+            <ul class="flow-chips"><li data-it="Email" data-en="Email">Email</li><li data-it="Calendario" data-en="Calendar">Calendario</li><li data-it="Note" data-en="Notes">Note</li><li data-it="Ricerca web" data-en="Web search">Ricerca web</li><li data-it="Memoria" data-en="Memory">Memoria</li><li data-it="Controllo del PC" data-en="PC control">Controllo del PC</li><li data-it="Sviluppo software" data-en="Software development">Sviluppo software</li></ul>
+          </div>
+        </div>
+        <div class="case-info">
+          <div>
+            <p class="project-problem"><span class="project-problem-label" data-it="Chi decide" data-en="Who decides">Chi decide</span> <span data-it="L&#x27;IA prepara e propone. Le azioni rischiose partono solo dopo la mia conferma." data-en="The AI prepares and suggests. Risky actions only run after I confirm them.">L'IA prepara e propone. Le azioni rischiose partono solo dopo la mia conferma.</span></p>
+            <p class="case-note" data-it="Progetto personale, non ancora provabile online. In arrivo: domotica, social, telefonate, visione e un robot stampato in 3D." data-en="A personal project, not available to try online yet. Coming next: home automation, social media, phone calls, vision and a 3D-printed robot.">Progetto personale, non ancora provabile online. In arrivo: domotica, social, telefonate, visione e un robot stampato in 3D.</p>
+          </div>
+          <div>
+            <p class="project-problem-label" data-it="Cosa fa oggi" data-en="What it does today">Cosa fa oggi</p>
+            <ul class="case-features">
+              <li data-it="Capisce i messaggi di testo e, su Telegram, anche i vocali" data-en="Understands text messages and, on Telegram, voice messages too">Capisce i messaggi di testo e, su Telegram, anche i vocali</li>
+              <li data-it="Gestisce email, calendario e note, e cerca sul web" data-en="Handles email, calendar and notes, and searches the web">Gestisce email, calendario e note, e cerca sul web</li>
+              <li data-it="Ricorda le conversazioni e ciò che gli chiedo di salvare" data-en="Remembers conversations and whatever I ask it to save">Ricorda le conversazioni e ciò che gli chiedo di salvare</li>
+              <li data-it="Sul mio PC apre app, trova file ed esegue backup" data-en="On my PC it opens apps, finds files and runs backups">Sul mio PC apre app, trova file ed esegue backup</li>
+              <li data-it="Una squadra di agenti scrive e testa codice" data-en="A team of agents writes and tests code">Una squadra di agenti scrive e testa codice</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="tech-stack"><li>n8n</li><li>Python</li><li>FastAPI</li><li>DeepSeek</li><li>PostgreSQL</li><li>Qdrant</li><li>Docker</li></ul>
+      </article>
     </div>
 
-    <h3 class="subsection-title" data-it="Progetto personale" data-en="Personal project">Progetto personale</h3>
+    <h3 class="subsection-title" data-it="Un altro progetto personale" data-en="Another personal project">Un altro progetto personale</h3>
     <div class="project-grid compact">
       <div>
         <div class="browser-card" data-url="progetti/astronaviga/index.html" data-title="astronaviga">
@@ -248,6 +284,7 @@
         <h3 data-it="Automazioni con l'IA" data-en="AI automation">Automazioni con l'IA</h3>
         <p data-it="Meno tempo al telefono e sulle email: risposte automatiche alle domande frequenti dei clienti, promemoria degli appuntamenti, lettura di ordini, fatture e documenti." data-en="Less time on the phone and in your inbox: automatic answers to customers' common questions, appointment reminders, and reading orders, invoices and documents for you.">Meno tempo al telefono e sulle email: risposte automatiche alle domande frequenti dei clienti, promemoria degli appuntamenti, lettura di ordini, fatture e documenti.</p>
         <ul class="tech-stack"><li data-it="API di IA" data-en="AI APIs">API di IA</li><li>Next.js</li><li>Python</li></ul>
+        <a class="service-example" href="#caso-merlin" data-it="Un esempio: Merlin ↑" data-en="An example: Merlin ↑">Un esempio: Merlin ↑</a>
         <p class="service-price" data-it="Preventivo gratuito" data-en="Free quote">Preventivo gratuito</p>
         <button type="button" class="service-cta" data-service="Automazioni con l'IA" data-it="Richiedi info" data-en="Request info">Richiedi info</button>
       </div>

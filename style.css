@@ -434,6 +434,29 @@ section.block > p { line-height: 1.75; color: var(--text); font-size: 1.05rem; }
 .project-system { scroll-margin-top: calc(var(--nav-h) + 1rem); }
 @media (min-width: 700px) { .case-info { grid-template-columns: 1fr 1fr; gap: 2rem; } }
 
+.service-example { font-size: .88rem; font-weight: 600; color: var(--accent); text-decoration: none; margin-bottom: .8rem; }
+.service-example:hover { text-decoration: underline; }
+
+/* ---------- schema di Merlin ---------- */
+
+.flow { display: grid; gap: 2.2rem; }
+.flow-step {
+  position: relative; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card-bg); padding: 1rem 1.1rem; font-size: .9rem; line-height: 1.5;
+}
+.flow-label { font-weight: 700; margin-bottom: .5rem; }
+.flow-core { background: var(--accent); border-color: var(--accent); color: var(--bg-soft); }
+.flow-step + .flow-step::before {
+  content: "↓"; position: absolute; top: -2.2rem; left: 0; right: 0; height: 2.2rem;
+  display: grid; place-items: center; color: var(--accent); font-size: 1.1rem;
+}
+.flow-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+.flow-chips li { border: 1px solid var(--line); border-radius: 999px; padding: .15rem .65rem; font-size: .82rem; }
+@media (min-width: 700px) {
+  .flow { grid-template-columns: 1fr 1.15fr 1.7fr; }
+  .flow-step + .flow-step::before { content: "→"; top: 0; bottom: 0; left: -2.2rem; right: auto; width: 2.2rem; height: auto; }
+}
+
 /* ---------- servizi ---------- */
 
 #servizi { max-width: 900px; }
@@ -642,6 +665,12 @@ footer .copyright { font-size: .8rem; color: var(--muted); }
   .project-system.reveal.revealed .project-system-grid > div { opacity: 1; transform: none; }
   .browser-body img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   @media (hover: hover) { .browser-card:hover img { transform: scale(1.04); } }
+
+  /* merlin: i tre passi compaiono nell'ordine in cui avvengono */
+  .project-system.reveal .flow-step { opacity: 0; transform: translateY(16px); transition: opacity .6s ease .2s, transform .6s cubic-bezier(.2,.7,.2,1) .2s; }
+  .project-system.reveal .flow-step:nth-child(2) { transition-delay: .45s; }
+  .project-system.reveal .flow-step:nth-child(3) { transition-delay: .7s; }
+  .project-system.reveal.revealed .flow-step { opacity: 1; transform: none; }
 
   /* come lavoro: la linea si disegna da un passo al successivo */
   .steps li.reveal::after { transform: scaleY(0); transform-origin: top; transition: transform .6s ease calc(var(--reveal-delay, 0ms) + .35s); }
