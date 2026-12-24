@@ -196,7 +196,7 @@ function verificaRisposta(indiceSelezionato) {
     } else {
         opzioni[indiceSelezionato].classList.add("sbagliata");
         opzioni[d.corretta].classList.add("corretta");
-        document.getElementById("quiz-feedback").textContent = "Sbagliato — la risposta giusta era: " + d.opzioni[d.corretta];
+        document.getElementById("quiz-feedback").textContent = "Sbagliato: la risposta giusta era: " + d.opzioni[d.corretta];
     }
 
     document.getElementById("quiz-prossima").style.display = "inline-block";
@@ -226,7 +226,7 @@ function messaggioFinale(p) {
     if (p === domandePartita.length) return "Perfetto! Sei un vero esperto del cielo!";
     if (p >= domandePartita.length - 2) return "Ottimo risultato! Ci sei quasi";
     if (p >= Math.floor(domandePartita.length / 2)) return "Buono! Continua a studiare le stelle";
-    return "Riprova — le costellazioni ti aspettano!";
+    return "Riprova: le costellazioni ti aspettano!";
 }
 
 document.addEventListener("DOMContentLoaded", function() {
