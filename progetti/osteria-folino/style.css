@@ -762,6 +762,13 @@ section, .slideshow-container {
     margin-bottom: 40px;
 }
 
+.recensioni-nota {
+    text-align: center;
+    font-size: .85rem;
+    color: #6b6b6b;
+    margin-bottom: 1.5rem;
+}
+
 .recensioni-grid {
     display: flex;
     flex-wrap: wrap;

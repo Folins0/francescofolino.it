@@ -592,6 +592,23 @@ section.block > p { line-height: 1.75; color: var(--text); font-size: 1.05rem; }
   .fab-cta { transition: none; }
 }
 
+.form-privacy { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
+.form-privacy a { color: var(--accent); }
+
+/* ---------- privacy ---------- */
+
+.legal { padding: 0 1.5rem 5rem; }
+.legal header, .legal main { max-width: 680px; margin: 0 auto; }
+.legal header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0 2.5rem; }
+.legal a { color: var(--accent); }
+html[lang="it"] .legal [lang="en"], html[lang="en"] .legal [lang="it"] { display: none; }
+.legal h1 { font-size: 2rem; letter-spacing: -.01em; }
+.legal h2 { font-size: 1.25rem; margin: 2.2rem 0 .6rem; }
+.legal h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; }
+.legal p, .legal li { color: var(--text); line-height: 1.7; margin-bottom: .7rem; }
+.legal ul { padding-left: 1.2rem; }
+.legal .legal-date { color: var(--muted); font-size: .88rem; margin: .3rem 0 1.5rem; }
+
 /* ---------- footer ---------- */
 
 footer {
