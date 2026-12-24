@@ -18,7 +18,7 @@
 <link rel="shortcut icon" href="images/logo.svg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script>
   (function () {
     var theme = localStorage.getItem('theme') ||
@@ -188,35 +188,6 @@
         </div>
         <ul class="tech-stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li></ul>
       </article>
-
-      <article class="project-system" id="demo-ia">
-        <h3 class="case-title"><span data-it="Dalla foto al calendario, con l&#x27;IA" data-en="From photo to calendar, with AI">Dalla foto al calendario, con l'IA</span> <span class="demo-tag" data-it="Simulazione" data-en="Simulation">Simulazione</span></h3>
-        <p class="case-lead" data-it="Giulia lavora in negozio e, nelle ore libere, riceve le sue clienti. Fotografa il foglio dei turni: l&#x27;IA trova i suoi e il programma calcola quando può prendere appuntamenti." data-en="Giulia works in a shop and sees her own clients in her free hours. She takes a photo of the shift sheet: the AI finds her shifts and the software works out when she can take appointments.">Giulia lavora in negozio e, nelle ore libere, riceve le sue clienti. Fotografa il foglio dei turni: l'IA trova i suoi e il programma calcola quando può prendere appuntamenti.</p>
-        <div class="ia-demo">
-          <div class="ia-photo">
-            <div class="sheet" id="iaSheet">
-              <p class="sheet-title" data-it="Turni della settimana" data-en="This week&#x27;s shifts">Turni della settimana</p>
-                <div class="sheet-row" style="--i:0"><strong data-it="Lun" data-en="Mon">Lun</strong><span>Marta 9–13</span><span><mark>Giulia 14–18</mark></span></div>
-                <div class="sheet-row" style="--i:1"><strong data-it="Mar" data-en="Tue">Mar</strong><span><mark>Giulia 9–13</mark></span><span>Sara 13–19</span></div>
-                <div class="sheet-row" style="--i:2"><strong data-it="Mer" data-en="Wed">Mer</strong><span>Marta 9–14</span><span>Sara 14–19</span></div>
-                <div class="sheet-row" style="--i:3"><strong data-it="Gio" data-en="Thu">Gio</strong><span>Sara 9–15</span><span><mark>Giulia 15–chiusura</mark></span></div>
-                <div class="sheet-row" style="--i:4"><strong data-it="Ven" data-en="Fri">Ven</strong><span><mark>Giulia 9–12 *</mark></span><span>Marta 12–19</span></div>
-                <div class="sheet-row" style="--i:5"><strong data-it="Sab" data-en="Sat">Sab</strong><span><mark>Giulia 10–14</mark></span><span>Sara 14–19</span></div>
-              <p class="sheet-foot" data-it="* chiedere conferma" data-en="* to be confirmed">* chiedere conferma</p>
-            </div>
-            <button type="button" class="btn btn-primary ia-run" id="iaRun" data-it="Leggi con l'IA" data-en="Read with AI">Leggi con l'IA</button>
-          </div>
-          <div class="ia-result">
-            <div id="iaOutput" hidden>
-              <div class="ia-days" id="iaDays"></div>
-              <button type="button" class="btn btn-secondary ia-publish" id="iaPublish" data-it="Pubblica gli orari" data-en="Publish the hours">Pubblica gli orari</button>
-            </div>
-            <p class="ia-status" id="iaStatus" role="status"></p>
-          </div>
-        </div>
-        <p class="case-note" data-it="Foglio e nomi sono inventati e la lettura è simulata: qui non viene chiamata nessuna IA. La funzione vera l&#x27;ho sviluppata per Shoganails; il calcolo delle ore libere segue le stesse regole." data-en="The sheet and names are made up and the reading is simulated: no AI is called here. I built the real feature for Shoganails; the free-hours calculation follows the same rules.">Foglio e nomi sono inventati e la lettura è simulata: qui non viene chiamata nessuna IA. La funzione vera l'ho sviluppata per Shoganails; il calcolo delle ore libere segue le stesse regole.</p>
-        <ul class="tech-stack"><li data-it="IA con visione" data-en="Vision AI">IA con visione</li><li>Groq API</li><li>Next.js</li><li>TypeScript</li></ul>
-      </article>
     </div>
 
     <h3 class="subsection-title" data-it="Progetto personale" data-en="Personal project">Progetto personale</h3>
@@ -277,7 +248,6 @@
         <h3 data-it="Automazioni con l'IA" data-en="AI automation">Automazioni con l'IA</h3>
         <p data-it="Meno tempo al telefono e sulle email: risposte automatiche alle domande frequenti dei clienti, promemoria degli appuntamenti, lettura di ordini, fatture e documenti." data-en="Less time on the phone and in your inbox: automatic answers to customers' common questions, appointment reminders, and reading orders, invoices and documents for you.">Meno tempo al telefono e sulle email: risposte automatiche alle domande frequenti dei clienti, promemoria degli appuntamenti, lettura di ordini, fatture e documenti.</p>
         <ul class="tech-stack"><li data-it="API di IA" data-en="AI APIs">API di IA</li><li>Next.js</li><li>Python</li></ul>
-        <a class="service-example" href="#demo-ia" data-it="Prova un esempio ↑" data-en="Try an example ↑">Prova un esempio ↑</a>
         <p class="service-price" data-it="Preventivo gratuito" data-en="Free quote">Preventivo gratuito</p>
         <button type="button" class="service-cta" data-service="Automazioni con l'IA" data-it="Richiedi info" data-en="Request info">Richiedi info</button>
       </div>
@@ -563,116 +533,6 @@
     }), { rootMargin: '-45% 0px -55% 0px' });
     document.querySelectorAll('section.block').forEach(el => sezioneIO.observe(el));
   }
-
-  // demo IA: lettura simulata, calcolo delle ore libere reale (come lib/shifts.ts di Shoganails)
-  const iaRun = document.getElementById('iaRun');
-  const iaStatus = document.getElementById('iaStatus');
-  const iaOutput = document.getElementById('iaOutput');
-  const iaDays = document.getElementById('iaDays');
-  const iaPublish = document.getElementById('iaPublish');
-  const iaSheet = document.getElementById('iaSheet');
-  const IA_APERTURA = 9 * 60, IA_CHIUSURA = 19 * 60;
-  const iaTurni = [
-    { it: 'Lunedì', en: 'Monday', inizio: '14:00', fine: '18:00' },
-    { it: 'Martedì', en: 'Tuesday', inizio: '09:00', fine: '13:00' },
-    { it: 'Mercoledì', en: 'Wednesday' },
-    { it: 'Giovedì', en: 'Thursday', inizio: '15:00', fine: '', nota: { it: "Il foglio dice “chiusura”: inserisci l'orario.", en: 'The sheet says “chiusura” (closing time): enter the time.' } },
-    { it: 'Venerdì', en: 'Friday', inizio: '09:00', fine: '12:00', nota: { it: 'C\'è un asterisco: controlla prima di pubblicare.', en: 'There is an asterisk: check before publishing.' } },
-    { it: 'Sabato', en: 'Saturday', inizio: '10:00', fine: '14:00' }
-  ];
-
-  function iaTesto(el, it, en) {
-    el.dataset.it = it;
-    el.dataset.en = en;
-    el.textContent = document.documentElement.lang === 'en' ? en : it;
-    return el;
-  }
-  const iaMinuti = o => { const [h, m] = o.split(':').map(Number); return h * 60 + m; };
-  const iaOra = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-
-  // null = turno incompleto: non si pubblica finché non viene corretto
-  function iaOreLibere(inizio, fine) {
-    if (!inizio || !fine || iaMinuti(fine) <= iaMinuti(inizio)) return null;
-    const a = Math.min(Math.max(iaMinuti(inizio), IA_APERTURA), IA_CHIUSURA);
-    const b = Math.max(Math.min(iaMinuti(fine), IA_CHIUSURA), IA_APERTURA);
-    return [[IA_APERTURA, a], [b, IA_CHIUSURA]].filter(([x, y]) => y > x).map(([x, y]) => iaOra(x) + '–' + iaOra(y));
-  }
-
-  function iaAggiorna() {
-    let completi = true;
-    iaDays.querySelectorAll('.ia-day').forEach(riga => {
-      const campi = riga.querySelectorAll('input');
-      const libere = campi.length ? iaOreLibere(campi[0].value, campi[1].value) : [iaOra(IA_APERTURA) + '–' + iaOra(IA_CHIUSURA)];
-      const esito = riga.querySelector('.ia-free');
-      esito.classList.toggle('manca', !libere);
-      if (!libere) {
-        completi = false;
-        iaTesto(esito, 'Da completare', 'To complete');
-      } else if (!libere.length) {
-        iaTesto(esito, 'Nessuna ora libera', 'No free hours');
-      } else {
-        iaTesto(esito, 'Libera ' + libere.join(', '), 'Free ' + libere.join(', '));
-      }
-    });
-    iaPublish.disabled = !completi;
-    if (completi) iaTesto(iaStatus, 'Tutto completo: controlla e pubblica.', 'All complete: check and publish.');
-    else iaTesto(iaStatus, 'Manca un orario: completalo per poter pubblicare.', 'One time is missing: fill it in to publish.');
-  }
-
-  function iaMostra() {
-    iaDays.replaceChildren(...iaTurni.map(g => {
-      const riga = document.createElement('div');
-      riga.className = 'ia-day';
-      riga.style.setProperty('--i', iaTurni.indexOf(g));
-      const turno = document.createElement('div');
-      turno.className = 'ia-shift';
-      if (g.inizio) {
-        [['inizio', 'inizio turno'], ['fine', 'fine turno']].forEach(([campo, nome], i) => {
-          if (i) turno.append('–');
-          const input = document.createElement('input');
-          input.type = 'time';
-          input.value = g[campo];
-          input.setAttribute('aria-label', g.it + ', ' + nome);
-          input.addEventListener('input', iaAggiorna);
-          turno.append(input);
-        });
-      } else {
-        turno.append(iaTesto(document.createElement('span'), 'Non è di turno', 'Not on shift'));
-      }
-      const libere = document.createElement('span');
-      libere.className = 'ia-free';
-      riga.append(iaTesto(document.createElement('strong'), g.it, g.en), turno, libere);
-      if (g.nota) {
-        const nota = iaTesto(document.createElement('p'), g.nota.it, g.nota.en);
-        nota.className = 'ia-note';
-        riga.append(nota);
-      }
-      return riga;
-    }));
-    iaOutput.hidden = false;
-    iaAggiorna();
-  }
-
-  iaTesto(iaStatus, 'Premi il pulsante: qui compariranno i turni di Giulia e le sue ore libere.', "Press the button: Giulia's shifts and free hours will appear here.");
-  iaRun.addEventListener('click', () => {
-    iaRun.disabled = true;
-    iaOutput.hidden = true;
-    iaSheet.classList.remove('letto');
-    void iaSheet.offsetWidth; // azzera le evidenziazioni prima di ripartire
-    iaSheet.classList.add('lettura');
-    iaTesto(iaStatus, 'Cerco i turni di Giulia…', "Looking for Giulia's shifts…");
-    setTimeout(() => {
-      iaSheet.classList.replace('lettura', 'letto');
-      iaMostra();
-      iaRun.disabled = false;
-      iaTesto(iaRun, 'Ricomincia', 'Start again');
-    }, reduceMotion ? 300 : 1600);
-  });
-  iaPublish.addEventListener('click', () => {
-    iaPublish.disabled = true;
-    iaDays.querySelectorAll('input').forEach(i => { i.disabled = true; });
-    iaTesto(iaStatus, '✓ Orari pubblicati: ora le clienti potrebbero prenotare nelle ore libere.', '✓ Hours published: clients could now book the free hours.');
-  });
 
   // servizi: CTA "Richiedi info" annota il servizio (campo nascosto) e scorre al form
   const contattiForm = document.getElementById('contattiForm');
