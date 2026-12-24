@@ -18,7 +18,7 @@
 <link rel="shortcut icon" href="images/logo.svg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script>
   (function () {
     var theme = localStorage.getItem('theme') ||
@@ -67,7 +67,8 @@
   </nav>
 
   <section class="hero-wrap" id="heroWrap">
-    <div class="hero-pin">
+    <div class="hero-pin" id="heroPin">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-text" id="heroText">
         <p class="hero-name">Francesco Folino</p>
         <h1 data-it="Siti web e gestionali costruiti intorno al tuo lavoro." data-en="Websites and management tools built around the way you work.">Siti web e gestionali costruiti intorno al tuo lavoro.</h1>
@@ -195,12 +196,12 @@
           <div class="ia-photo">
             <div class="sheet" id="iaSheet">
               <p class="sheet-title" data-it="Turni della settimana" data-en="This week&#x27;s shifts">Turni della settimana</p>
-                <div class="sheet-row"><strong data-it="Lun" data-en="Mon">Lun</strong><span>Marta 9–13</span><span><mark>Giulia 14–18</mark></span></div>
-                <div class="sheet-row"><strong data-it="Mar" data-en="Tue">Mar</strong><span><mark>Giulia 9–13</mark></span><span>Sara 13–19</span></div>
-                <div class="sheet-row"><strong data-it="Mer" data-en="Wed">Mer</strong><span>Marta 9–14</span><span>Sara 14–19</span></div>
-                <div class="sheet-row"><strong data-it="Gio" data-en="Thu">Gio</strong><span>Sara 9–15</span><span><mark>Giulia 15–chiusura</mark></span></div>
-                <div class="sheet-row"><strong data-it="Ven" data-en="Fri">Ven</strong><span><mark>Giulia 9–12 *</mark></span><span>Marta 12–19</span></div>
-                <div class="sheet-row"><strong data-it="Sab" data-en="Sat">Sab</strong><span><mark>Giulia 10–14</mark></span><span>Sara 14–19</span></div>
+                <div class="sheet-row" style="--i:0"><strong data-it="Lun" data-en="Mon">Lun</strong><span>Marta 9–13</span><span><mark>Giulia 14–18</mark></span></div>
+                <div class="sheet-row" style="--i:1"><strong data-it="Mar" data-en="Tue">Mar</strong><span><mark>Giulia 9–13</mark></span><span>Sara 13–19</span></div>
+                <div class="sheet-row" style="--i:2"><strong data-it="Mer" data-en="Wed">Mer</strong><span>Marta 9–14</span><span>Sara 14–19</span></div>
+                <div class="sheet-row" style="--i:3"><strong data-it="Gio" data-en="Thu">Gio</strong><span>Sara 9–15</span><span><mark>Giulia 15–chiusura</mark></span></div>
+                <div class="sheet-row" style="--i:4"><strong data-it="Ven" data-en="Fri">Ven</strong><span><mark>Giulia 9–12 *</mark></span><span>Marta 12–19</span></div>
+                <div class="sheet-row" style="--i:5"><strong data-it="Sab" data-en="Sat">Sab</strong><span><mark>Giulia 10–14</mark></span><span>Sara 14–19</span></div>
               <p class="sheet-foot" data-it="* chiedere conferma" data-en="* to be confirmed">* chiedere conferma</p>
             </div>
             <button type="button" class="btn btn-primary ia-run" id="iaRun" data-it="Leggi con l'IA" data-en="Read with AI">Leggi con l'IA</button>
@@ -491,7 +492,7 @@
         revealIO.unobserve(entry.target);
       }
     }), { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('section.block > h2, section.block > p, .project-system, .subsection-title, .project-grid.compact > div, .service-card, .steps li, .skills, .faq details, #contattiForm').forEach(el => {
+    document.querySelectorAll('section.block > h2, section.block > p, .project-system, .subsection-title, .project-grid.compact > div, .service-card, .service-teams, .steps li, .skills, .faq details, #contattiForm').forEach(el => {
       const siblings = el.matches('.service-card, .steps li, .project-grid.compact > div, .faq details') ? [...el.parentElement.children] : [el];
       el.style.setProperty('--reveal-delay', `${siblings.indexOf(el) * 80}ms`);
       el.classList.add('reveal');
@@ -541,6 +542,28 @@
   });
   document.addEventListener('click', closeFeatureInfos);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFeatureInfos(); });
+
+  // hero: il bagliore segue il puntatore (solo mouse)
+  const heroPin = document.getElementById('heroPin');
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    heroPin.addEventListener('pointermove', e => {
+      const r = heroPin.getBoundingClientRect();
+      heroPin.style.setProperty('--gx', ((e.clientX - r.left) / r.width - .5) * r.width * .6 + 'px');
+      heroPin.style.setProperty('--gy', ((e.clientY - r.top) / r.height - .5) * r.height * .5 + 'px');
+    }, { passive: true });
+  }
+
+  // menu: sottolinea la sezione che si sta leggendo
+  if ('IntersectionObserver' in window) {
+    const navLinks = [...navList.querySelectorAll('a')];
+    const sezioneIO = new IntersectionObserver(entries => entries.forEach(entry => {
+      const link = navLinks.find(a => a.hash === '#' + entry.target.id);
+      if (!link) return;
+      if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }), { rootMargin: '-45% 0px -55% 0px' });
+    document.querySelectorAll('section.block').forEach(el => sezioneIO.observe(el));
+  }
 
   // demo IA: lettura simulata, calcolo delle ore libere reale (come lib/shifts.ts di Shoganails)
   const iaRun = document.getElementById('iaRun');
@@ -601,6 +624,7 @@
     iaDays.replaceChildren(...iaTurni.map(g => {
       const riga = document.createElement('div');
       riga.className = 'ia-day';
+      riga.style.setProperty('--i', iaTurni.indexOf(g));
       const turno = document.createElement('div');
       turno.className = 'ia-shift';
       if (g.inizio) {
@@ -635,6 +659,7 @@
     iaRun.disabled = true;
     iaOutput.hidden = true;
     iaSheet.classList.remove('letto');
+    void iaSheet.offsetWidth; // azzera le evidenziazioni prima di ripartire
     iaSheet.classList.add('lettura');
     iaTesto(iaStatus, 'Cerco i turni di Giulia…', "Looking for Giulia's shifts…");
     setTimeout(() => {

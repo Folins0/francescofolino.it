@@ -448,7 +448,7 @@ section.block > p { line-height: 1.75; color: var(--text); font-size: 1.05rem; }
 .sheet-title { font-weight: 700; margin-bottom: .5rem; }
 .sheet-row { display: grid; grid-template-columns: 2.6rem 1fr 1.25fr; gap: .4rem; padding: .4rem 0; border-top: 1px solid #ddd6c4; }
 .sheet-foot { border-top: 1px solid #ddd6c4; padding-top: .5rem; font-size: .8rem; }
-.sheet mark { background: none; color: inherit; border-radius: 3px; transition: background .4s; }
+.sheet mark { background: none; color: inherit; border-radius: 3px; }
 .sheet.letto mark { background: #ffe27a; }
 .sheet.lettura::after {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
@@ -612,4 +612,78 @@ footer .copyright { font-size: .8rem; color: var(--muted); }
 @media (max-width: 640px) {
   .site-nav ul { gap: 1rem; }
   section.block { padding: 5.5rem 1.25rem; }
+}
+
+/* ---------- animazioni ----------
+   Tutte dentro no-preference: con "movimento ridotto" la pagina resta ferma. */
+
+.site-nav ul a { position: relative; }
+.site-nav ul a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px;
+  background: var(--accent); border-radius: 2px; transform: scaleX(0); transform-origin: left;
+}
+.site-nav ul a[aria-current]::after { transform: none; }
+
+.hero-glow {
+  position: absolute; left: 50%; top: 45%; z-index: 0; pointer-events: none;
+  width: min(900px, 130vw); aspect-ratio: 1; margin: calc(min(900px, 130vw) / -2);
+  background: radial-gradient(circle, var(--accent) 0%, transparent 62%);
+  opacity: .13;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav ul a::after { transition: transform .3s ease; }
+
+  /* hero: il testo sale mentre le ante si aprono, il bagliore si muove piano */
+  .hero-text > * { animation: hero-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-text > :nth-child(1) { animation-delay: .55s; }
+  .hero-text > :nth-child(2) { animation-delay: .63s; }
+  .hero-text > :nth-child(3) { animation-delay: .74s; }
+  .hero-text > :nth-child(4) { animation-delay: .85s; }
+  @keyframes hero-rise { from { opacity: 0; transform: translateY(22px); } }
+  .hero-glow {
+    translate: var(--gx, 0) var(--gy, 0);
+    transition: translate 1.2s cubic-bezier(.2,.7,.2,1);
+    animation: glow-drift 16s ease-in-out infinite alternate;
+  }
+  @keyframes glow-drift { from { transform: translate(-9%, -5%); } to { transform: translate(9%, 6%) scale(1.12); } }
+
+  /* pulsanti: piccola risposta al clic */
+  .btn, .service-cta, .form-submit { transition: transform .15s ease, background-color .2s, color .2s, opacity .2s; }
+  .btn:active, .service-cta:active, .form-submit:active { transform: scale(.97); }
+
+  /* progetti: le due finestre collegate si avvicinano */
+  .project-system.reveal .project-system-grid > div {
+    opacity: 0; transform: translateY(26px);
+    transition: opacity .7s ease .2s, transform .8s cubic-bezier(.2,.7,.2,1) .2s;
+  }
+  .project-system.reveal .project-system-grid > div + div { transition-delay: .32s; }
+  @media (min-width: 700px) {
+    .project-system.reveal .project-system-grid > div { transform: translateX(-34px); }
+    .project-system.reveal .project-system-grid > div + div { transform: translateX(34px); }
+  }
+  .project-system.reveal.revealed .project-system-grid > div { opacity: 1; transform: none; }
+  .browser-body img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  @media (hover: hover) { .browser-card:hover img { transform: scale(1.04); } }
+
+  /* demo IA: l'evidenziatore passa quando la scansione raggiunge la riga */
+  .sheet mark { background: linear-gradient(#ffe27a, #ffe27a) left / 0% 100% no-repeat; }
+  .sheet.lettura mark, .sheet.letto mark { background: linear-gradient(#ffe27a, #ffe27a) left / 100% 100% no-repeat; }
+  .sheet.lettura mark { transition: background-size .28s ease-out calc(.34s + var(--i) * .186s); }
+  .ia-day { animation: riga-in .45s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 70ms) both; }
+  @keyframes riga-in { from { opacity: 0; transform: translateX(-14px); } }
+
+  /* come lavoro: la linea si disegna da un passo al successivo */
+  .steps li.reveal::after { transform: scaleY(0); transform-origin: top; transition: transform .6s ease calc(var(--reveal-delay, 0ms) + .35s); }
+  .steps li.reveal.revealed::after { transform: none; }
+
+  /* faq: apertura morbida, dove il browser la supporta */
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    .faq details::details-content {
+      block-size: 0; overflow: clip;
+      transition: block-size .3s ease, content-visibility .3s allow-discrete;
+    }
+    .faq details[open]::details-content { block-size: auto; }
+  }
 }
