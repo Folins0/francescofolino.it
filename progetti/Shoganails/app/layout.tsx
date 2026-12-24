@@ -1,17 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+// Font nel progetto e non da next/font/google: il build non dipende da Google Fonts.
+const playfair = localFont({
+  src: [
+    { path: "./fonts/playfair-display-latin.woff2", weight: "500 700", style: "normal" },
+    { path: "./fonts/playfair-display-latin-italic.woff2", weight: "500 700", style: "italic" },
+  ],
   variable: "--font-display",
+  adjustFontFallback: "Times New Roman",
 });
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+const poppins = localFont({
+  src: [
+    { path: "./fonts/poppins-latin-300.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/poppins-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-latin-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/poppins-latin-600.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-body",
 });
 
