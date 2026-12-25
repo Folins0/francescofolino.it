@@ -127,6 +127,13 @@ a { color: inherit; }
   .site-nav ul.aperto { display: flex; }
 }
 
+/* ---------- barra di avanzamento (effetti.js) ---------- */
+
+.progress-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+
 /* ---------- hero ---------- */
 
 .hero-wrap { position: relative; }
@@ -592,6 +599,36 @@ html[lang="it"] .legal [lang="en"], html[lang="en"] .legal [lang="it"] { display
 .legal ul { padding-left: 1.2rem; }
 .legal .legal-date { color: var(--muted); font-size: .88rem; margin: .3rem 0 1.5rem; }
 
+/* ---------- pagina locale (siti-web-pisa.html) ---------- */
+
+.local-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--nav-h); padding: 0 clamp(1.25rem, 5vw, 3rem); border-bottom: 1px solid var(--line);
+}
+.local-nav img { display: block; }
+.local-nav nav { display: flex; gap: clamp(1rem, 3vw, 2.2rem); }
+.local-nav nav a { text-decoration: none; font-size: .95rem; padding: .5rem 0; }
+.local-nav nav a:hover { color: var(--accent); }
+.local-hero {
+  position: relative; overflow: hidden; text-align: center; padding: clamp(4rem, 12vh, 8rem) 1.5rem;
+  background: radial-gradient(circle at 50% 40%, var(--hero-grad-1) 0%, var(--hero-grad-2) 100%);
+}
+.local-hero .hero-name { font-size: .95rem; color: var(--accent); font-weight: 600; letter-spacing: .04em; }
+.local-hero h1 { margin-top: .6rem; font-size: clamp(1.9rem, 5vw, 3.2rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.local-hero .hero-subtitle { margin: 1rem auto 0; max-width: 620px; font-size: clamp(1rem, 2.2vw, 1.1rem); line-height: 1.6; color: var(--text); }
+.local-hero > :not(.hero-glow) { position: relative; }
+.local-note { margin-top: 1.1rem; font-size: .9rem; color: var(--muted); }
+.local section.block { padding-top: 4.5rem; padding-bottom: 0; scroll-margin-top: 0; }
+.local section.block > p.case-note { font-size: .85rem; line-height: 1.5; color: var(--muted); margin-top: 1rem; }
+.local-cards { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+@media (min-width: 640px) { .local-cards { grid-template-columns: 1fr 1fr; } }
+.local-cards .service-example { margin: auto 0 0; }
+.local-list { list-style: none; display: grid; gap: 1.1rem; }
+.local-list li { line-height: 1.6; color: var(--text); padding-left: 1.1rem; border-left: 2px solid var(--accent); }
+.local-list strong { color: var(--ink); }
+.local .local-end { text-align: center; padding-bottom: 5rem; }
+.local-end .btn { margin-top: 1.5rem; }
+
 /* ---------- footer ---------- */
 
 footer {
@@ -647,6 +684,37 @@ footer .copyright { font-size: .8rem; color: var(--muted); }
     animation: glow-drift 16s ease-in-out infinite alternate;
   }
   @keyframes glow-drift { from { transform: translate(-9%, -5%); } to { transform: translate(9%, 6%) scale(1.12); } }
+
+  .local-hero > :not(.hero-glow) { animation: hero-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .local-hero > :nth-child(3) { animation-delay: .08s; }
+  .local-hero > :nth-child(4) { animation-delay: .18s; }
+  .local-hero > :nth-child(5) { animation-delay: .28s; }
+  .local-hero > :nth-child(6) { animation-delay: .38s; }
+
+  /* schede: si alzano e un riflesso segue il puntatore */
+  @media (hover: hover) and (pointer: fine) {
+    .service-card { position: relative; }
+    .service-card, .service-card.reveal {
+      transition: opacity .7s ease var(--reveal-delay, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms),
+        translate .25s ease, border-color .25s ease;
+    }
+    .service-card:hover { translate: 0 -4px; border-color: var(--accent); }
+    .service-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 70%);
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .service-card:hover::after { opacity: .12; }
+  }
+
+  /* pulsante principale dell'apertura: un solo riflesso, dopo l'ingresso */
+  .hero-actions .btn-primary { position: relative; overflow: hidden; }
+  .hero-actions .btn-primary::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%);
+    transform: translateX(-100%); animation: btn-sheen 1s ease 2s 1 both;
+  }
+  @keyframes btn-sheen { to { transform: translateX(100%); } }
 
   /* pulsanti: piccola risposta al clic */
   .btn, .service-cta, .form-submit { transition: transform .15s ease, background-color .2s, color .2s, opacity .2s; }
