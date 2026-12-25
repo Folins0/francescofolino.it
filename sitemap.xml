@@ -5,6 +5,10 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://francescofolino.it/siti-web-pisa.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://francescofolino.it/progetti/astronaviga/index.html</loc>
     <priority>0.7</priority>
   </url>
