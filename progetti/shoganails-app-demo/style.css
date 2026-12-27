@@ -1,176 +1,81 @@
-:root {
-    --rosa: #e8a0b4;
-    --rosa-scuro: #c9718a;
-    --sfondo: #faf7f5;
-    --testo: #3a2b2e;
-    --verde: #16a34a;
-    --rosso: #dc2626;
+.app { display: grid; grid-template-columns: 14.5rem 1fr; min-height: 100vh; }
+.barra { background: var(--inchiostro); color: #e4cbd4; padding: 1.8rem 1rem; display: flex; flex-direction: column; gap: 2rem; position: sticky; top: 0; height: 100vh; }
+.barra .marchio { color: #fff; padding: 0 .9rem; }
+.barra nav { display: grid; gap: .3rem; }
+.voce { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .7rem .9rem; border: 0; border-radius: 10px; background: none; text-align: left; font-weight: 500; }
+.voce:hover { background: rgb(255 255 255 / .08); }
+.voce[aria-current] { background: var(--cipria); color: var(--inchiostro); }
+.barra :focus-visible { outline-color: #fff; }
+.conta { min-width: 1.6rem; padding: 0 .45rem; border-radius: 999px; background: var(--ciliegia); color: #fff; text-align: center; font-size: .85rem; line-height: 1.6rem; }
+.conta:empty { display: none; }
+.nota { margin-top: auto; padding: 0 .9rem; font-size: .85rem; }
+main { padding: clamp(1.3rem, 3.5vw, 2.8rem); min-width: 0; }
+h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 1rem; }
+
+.secondario { border: 1.5px solid var(--linea); border-radius: 999px; background: #fff; color: var(--inchiostro); padding: .55rem 1.1rem; font-weight: 500; }
+.secondario:hover { border-color: var(--ciliegia); }
+.richieste { display: grid; gap: .8rem; max-width: 56rem; }
+.richiesta { display: grid; grid-template-columns: 7rem 1fr auto; gap: 1.2rem; align-items: center; padding: 1.1rem 1.3rem; background: #fff; border: 1px solid var(--linea); border-radius: 14px; }
+.richiesta.nuova { border: 2px solid var(--ciliegia); }
+.quando strong { display: block; font: 600 1.6rem/1.2 var(--corpo); color: var(--ciliegia); font-variant-numeric: tabular-nums; }
+.info { min-width: 0; overflow-wrap: anywhere; }
+.info h2 { font: 600 1.08rem/1.4 var(--corpo); }
+.tag { display: inline-block; margin-left: .6rem; padding: 0 .6rem; border-radius: 999px; background: var(--cipria); color: var(--ciliegia-scura); font-size: .8rem; font-weight: 500; }
+.azioni { display: flex; gap: .5rem; }
+.azioni .bottone { padding: .6rem 1.2rem; }
+.vuoto { padding: 2.5rem 1.3rem; border: 1.5px dashed var(--linea); border-radius: 14px; text-align: center; }
+
+.legenda { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; font-size: .92rem; }
+.punto { width: 1rem; height: 1rem; border-radius: 4px; background: var(--ciliegia); }
+.punto.attesa { margin-left: 1rem; background: #fff; border: 2px dashed var(--ciliegia); }
+.calendario { --min: .95px; display: grid; grid-template-columns: 3.2rem repeat(5, minmax(0, 1fr)); background: #fff; border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; }
+.calendario .ore { position: relative; margin-top: 3rem; font-size: .75rem; }
+.calendario .ore span { position: absolute; right: .5rem; top: calc(var(--da) * var(--min) + 2px); }
+.giorno { border-left: 1px solid var(--linea); }
+.giorno h2 { font: 600 .92rem/3rem var(--corpo); text-align: center; border-bottom: 1px solid var(--linea); white-space: nowrap; }
+.corpo { position: relative; height: calc(630 * var(--min)); background: repeating-linear-gradient(#fff 0 calc(60 * var(--min) - 1px), var(--cipria) 0 calc(60 * var(--min))); }
+.evento { position: absolute; inset-inline: 4px; top: calc(var(--da) * var(--min) + 1px); height: calc(var(--per) * var(--min) - 2px); overflow: hidden; padding: .25rem .5rem; border-radius: 8px; background: var(--ciliegia); color: #fff; font-size: .78rem; line-height: 1.3; }
+.evento strong, .evento span { display: block; font-weight: 600; }
+.evento.corto strong, .evento.corto span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evento span { font-weight: 400; }
+.evento.attesa { background: #fff; color: var(--ciliegia-scura); border: 2px dashed var(--ciliegia); }
+.libero { display: none; }
+
+#form-orari { max-width: 34rem; margin-top: 1.4rem; }
+.riga-orario { display: flex; align-items: center; gap: .7rem; padding: .7rem 0; border-bottom: 1px solid var(--linea); }
+.apri { flex: 1; display: flex; gap: .7rem; align-items: center; color: var(--inchiostro); font-weight: 500; cursor: pointer; }
+.apri input { width: 1.2rem; height: 1.2rem; accent-color: var(--ciliegia); }
+.riga-orario [type="time"] { padding: .5rem .6rem; border: 1.5px solid #b98f9e; border-radius: 10px; background: #fff; color: var(--inchiostro); }
+.riga-orario [type="time"]:disabled { opacity: .4; }
+#form-orari .bottone { margin-top: 1.5rem; }
+
+.foto { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; margin: 1.4rem 0; }
+.scatto { position: relative; display: flex; gap: 5%; padding: 1.6rem 14% 4rem; border-radius: 14px; background: var(--fondo); }
+.scatto svg { flex: 1; min-width: 0; }
+.scatto button { position: absolute; right: .7rem; bottom: .7rem; padding: .35rem .9rem; }
+
+.avviso { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); width: max-content; max-width: calc(100vw - 2rem); padding: .8rem 1.3rem; border-radius: 12px; background: var(--inchiostro); color: #fff; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.avviso.visibile { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 820px) {
+    .app { display: block; }
+    .barra { padding: 1rem .8rem .7rem; gap: .8rem; height: auto; z-index: 3; }
+    .barra .marchio { padding: 0 .4rem; }
+    .barra nav { display: flex; justify-content: space-between; gap: 0; }
+    .voce { padding: .6rem .7rem; font-size: .93rem; }
+    .nota { position: absolute; top: 1rem; right: .8rem; margin: 0; padding: 0; }
+    .richiesta { grid-template-columns: 5.6rem 1fr; gap: .9rem; padding: 1rem; }
+    .azioni { grid-column: 1 / -1; }
+    .azioni button { flex: 1; min-height: 2.75rem; }
+    .tag { margin-left: 0; }
+    /* sul telefono il calendario diventa un elenco per giorno */
+    .calendario { display: block; background: none; border: 0; border-radius: 0; }
+    .calendario .ore { display: none; }
+    .giorno { border: 0; margin-bottom: 1.3rem; }
+    .giorno h2 { text-align: left; border: 0; line-height: 2.2; }
+    .corpo { height: auto; background: none; display: grid; gap: .5rem; }
+    .evento { position: static; height: auto; padding: .7rem 1rem; font-size: .95rem; }
+    .libero { display: block; }
 }
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
-    background: var(--sfondo);
-    color: var(--testo);
-}
-
-.app { display: flex; min-height: 100vh; }
-
-.barra-laterale {
-    width: 220px;
-    background: #fff;
-    border-right: 1px solid #eee;
-    padding: 24px 16px;
-    flex-shrink: 0;
-}
-
-.barra-laterale .logo {
-    font-weight: 700;
-    color: var(--rosa-scuro);
-    margin-bottom: 28px;
-    font-size: 1.1em;
-}
-
-.barra-laterale nav {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.voce-nav {
-    text-align: left;
-    background: none;
-    border: none;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 0.95em;
-    cursor: pointer;
-    color: var(--testo);
-}
-
-.voce-nav:hover { background: #f5eef0; }
-.voce-nav.attiva { background: var(--rosa); color: #fff; font-weight: 600; }
-
-.contenuto { flex: 1; padding: 32px 40px; }
-
-.tab { display: none; }
-.tab.attiva { display: block; }
-
-h1 { font-size: 1.5em; margin-bottom: 24px; color: var(--rosa-scuro); }
-
-.lista-richieste, .lista-calendario {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.richiesta-riga, .prenotazione-riga {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: #fff;
-    border-radius: 10px;
-    padding: 14px 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-
-.richiesta-info, .prenotazione-info { flex: 1; }
-.richiesta-nome { font-weight: 700; }
-.richiesta-dettagli, .prenotazione-dettagli { font-size: 0.85em; color: #777; margin-top: 2px; }
-
-.azione {
-    border: none;
-    border-radius: 8px;
-    padding: 8px 12px;
-    color: #fff;
-    font-size: 0.85em;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.azione.conferma { background: var(--verde); }
-.azione.rifiuta { background: var(--rosso); }
-
-.vuoto { color: #999; font-style: italic; padding: 20px 0; }
-
-.scheda-upload {
-    background: #fff;
-    border-radius: 14px;
-    padding: 28px;
-    max-width: 420px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-
-.scheda-upload p { color: #666; margin-bottom: 18px; }
-
-.bottone-primario {
-    background: var(--rosa-scuro);
-    color: #fff;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.stato-ia {
-    margin-top: 16px;
-    color: var(--rosa-scuro);
-    font-style: italic;
-}
-
-.slot-settimana {
-    margin-top: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.slot-riga {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.9em;
-    border-bottom: 1px solid #f0f0f0;
-    padding-bottom: 6px;
-}
-
-#form-orari .slot-settimana { margin: 0 0 18px; }
-.slot-riga { align-items: center; }
-.orario { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.orario input[type="time"] { font: inherit; padding: 4px 6px; border: 1px solid #e5d8dc; border-radius: 6px; }
-.orario input:disabled { opacity: .4; }
-.orario label { font-size: .85em; color: #777; display: flex; align-items: center; gap: 4px; }
-
-.griglia-foto {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    max-width: 480px;
-    margin-bottom: 20px;
-}
-
-.foto-item {
-    aspect-ratio: 1;
-    background: var(--rosa);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.6em;
-    position: relative;
-}
-
-.foto-rimuovi {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    background: rgba(0,0,0,0.5);
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    width: 20px;
-    height: 20px;
-    font-size: 0.7em;
-    cursor: pointer;
-}
+@media (max-width: 480px) { .riga-orario { flex-wrap: wrap; } .apri { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

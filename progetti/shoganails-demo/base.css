@@ -1,0 +1,31 @@
+/* Font, colori ed elementi condivisi tra sito e pannello */
+@font-face { font-family: "Playfair Display"; src: url(font/playfair-display-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url(font/playfair-display-latin-italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: Poppins; src: url(font/poppins-latin-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Poppins; src: url(font/poppins-latin-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Poppins; src: url(font/poppins-latin-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+    --inchiostro: #2b0f1b;
+    --testo: #6b4a57;
+    --ciliegia: #8a1538;
+    --ciliegia-scura: #6b0f2b;
+    --velo: #fbf4f6;
+    --cipria: #f3dfe5;
+    --linea: #e6cdd5;
+    --bianco: #fff;
+    --titoli: "Playfair Display", Georgia, serif;
+    --corpo: Poppins, system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font: 400 1rem/1.6 var(--corpo); color: var(--testo); background: var(--velo); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--titoli); font-weight: 600; color: var(--inchiostro); line-height: 1.12; text-wrap: balance; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--ciliegia); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ciliegia); outline-offset: 3px; }
+.unghia { display: block; width: 100%; height: auto; overflow: visible; }
+.marchio { font: italic 600 1.5rem/1 var(--titoli); color: var(--inchiostro); text-decoration: none; }
+.bottone { display: inline-block; border: 0; border-radius: 999px; padding: .85rem 1.7rem; background: var(--ciliegia); color: #fff; font-weight: 500; text-decoration: none; transition: background .2s; }
+.bottone:hover { background: var(--ciliegia-scura); }
