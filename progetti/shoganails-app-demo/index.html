@@ -5,49 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shoganails Gestione - Demo pannello gestionale salone | Francesco Folino</title>
 <meta name="description" content="Pannello gestionale per saloni: richieste, calendario, orari di lavoro e foto del sito. Progetto demo di Francesco Folino.">
+<link rel="stylesheet" href="../shoganails-demo/base.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app">
-        <aside class="barra-laterale">
-            <div class="logo">💅 Shoganails</div>
-            <nav>
-                <button class="voce-nav attiva" data-tab="richieste">📥 Richieste</button>
-                <button class="voce-nav" data-tab="calendario">📅 Calendario</button>
-                <button class="voce-nav" data-tab="settimana">🕒 Orari di lavoro</button>
-                <button class="voce-nav" data-tab="foto">🖼️ Foto</button>
+        <aside class="barra">
+            <a class="marchio" href="../shoganails-demo/index.html" title="Vai al sito">Shoganails</a>
+            <nav aria-label="Sezioni">
+                <button class="voce" data-tab="richieste" aria-current="page">Richieste <span class="conta" id="conta"></span></button>
+                <button class="voce" data-tab="calendario">Calendario</button>
+                <button class="voce" data-tab="settimana">Orari</button>
+                <button class="voce" data-tab="foto">Foto</button>
             </nav>
+            <p class="nota">Demo con dati finti</p>
         </aside>
 
-        <main class="contenuto">
-            <section id="tab-richieste" class="tab attiva">
-                <h1>Richieste in arrivo</h1>
-                <div id="lista-richieste" class="lista-richieste"></div>
+        <main>
+            <section id="tab-richieste">
+                <h1>Richieste da confermare</h1>
+                <div id="lista-richieste" class="richieste"></div>
             </section>
-
-            <section id="tab-calendario" class="tab">
-                <h1>Calendario prenotazioni</h1>
-                <div id="lista-calendario" class="lista-calendario"></div>
+            <section id="tab-calendario" hidden>
+                <h1>Prossimi appuntamenti</h1>
+                <p class="legenda"><span class="punto"></span> Confermato <span class="punto attesa"></span> Da confermare</p>
+                <div id="calendario" class="calendario"></div>
             </section>
-
-            <section id="tab-settimana" class="tab">
+            <section id="tab-settimana" hidden>
                 <h1>Orari di lavoro</h1>
-                <form id="form-orari" class="scheda-upload">
-                    <p>Inserisci i tuoi orari della settimana: le clienti potranno prenotare solo negli slot liberi.</p>
-                    <div id="righe-orari" class="slot-settimana"></div>
-                    <button type="submit" class="bottone-primario">Salva orari</button>
-                    <div id="stato-orari" class="stato-ia" role="status" hidden></div>
+                <p>Le clienti possono prenotare solo in questi orari.</p>
+                <form id="form-orari">
+                    <div id="righe-orari"></div>
+                    <button type="submit" class="bottone">Salva orari</button>
                 </form>
             </section>
-
-            <section id="tab-foto" class="tab">
-                <h1>Foto del sito</h1>
-                <div id="griglia-foto" class="griglia-foto"></div>
-                <button id="bottone-aggiungi-foto" class="bottone-primario">+ Aggiungi foto</button>
+            <section id="tab-foto" hidden>
+                <h1>Foto sul sito</h1>
+                <p>Quelle che le clienti vedono nella galleria.</p>
+                <div id="griglia-foto" class="foto"></div>
+                <button type="button" id="aggiungi-foto" class="bottone">Aggiungi una foto</button>
             </section>
         </main>
     </div>
+    <div id="avviso" class="avviso" role="status"></div>
 
+    <script src="../shoganails-demo/comune.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

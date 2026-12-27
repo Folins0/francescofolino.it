@@ -5,93 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shoganails - Demo sito salone di bellezza | Francesco Folino</title>
 <meta name="description" content="Sito vetrina con prenotazioni online per saloni di bellezza. Progetto demo di Francesco Folino.">
+<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="logo">💅 Shoganails</div>
-        <nav>
+    <header class="testata">
+        <a class="marchio" href="#inizio">Shoganails</a>
+        <nav aria-label="Principale">
             <a href="#servizi">Servizi</a>
-            <a href="#galleria">Galleria</a>
-            <a href="#prenota">Prenota</a>
+            <a href="#lavori">Lavori</a>
+            <a class="bottone" href="#prenota">Prenota</a>
         </nav>
     </header>
 
-    <section class="hero">
-        <h1>Le tue unghie, la tua bellezza</h1>
-        <p>Manicure, pedicure e nail art su misura, nel cuore della città.</p>
-        <a href="#prenota" class="bottone-hero">Prenota ora</a>
-    </section>
+    <main>
+        <section class="apertura" id="inizio">
+            <div class="apertura-testo">
+                <h1>Le tue unghie, <em>fatte bene.</em></h1>
+                <p>Manicure, ricostruzione e nail art su appuntamento. Scegli il giorno e l'orario libero: la conferma ti arriva dal salone.</p>
+                <a class="bottone" href="#prenota">Scegli un orario</a>
+            </div>
+            <div class="mano" id="mano"></div>
+            <fieldset class="smalti">
+                <legend>Prova un colore</legend>
+                <div id="smalti"></div>
+            </fieldset>
+        </section>
 
-    <section id="servizi" class="servizi">
-        <h2>Servizi</h2>
-        <div class="servizi-grid">
-            <div class="servizio-card">
-                <span class="servizio-icona">💅</span>
-                <h3>Manicure classica</h3>
-                <p>Cura e smalto tradizionale</p>
-                <span class="servizio-prezzo">25 CHF · 45 min</span>
-            </div>
-            <div class="servizio-card">
-                <span class="servizio-icona">✨</span>
-                <h3>Ricostruzione gel</h3>
-                <p>Unghie lunghe e resistenti</p>
-                <span class="servizio-prezzo">55 CHF · 90 min</span>
-            </div>
-            <div class="servizio-card">
-                <span class="servizio-icona">🦶</span>
-                <h3>Pedicure spa</h3>
-                <p>Trattamento completo piedi</p>
-                <span class="servizio-prezzo">45 CHF · 60 min</span>
-            </div>
-            <div class="servizio-card">
-                <span class="servizio-icona">🎨</span>
-                <h3>Nail art</h3>
-                <p>Decorazioni personalizzate</p>
-                <span class="servizio-prezzo">+10 CHF</span>
-            </div>
-        </div>
-    </section>
+        <section class="sezione" id="servizi">
+            <h2>Servizi e prezzi</h2>
+            <ul class="listino" id="listino"></ul>
+        </section>
 
-    <section id="galleria" class="galleria">
-        <h2>Le nostre unghie</h2>
-        <div class="galleria-grid">
-            <div class="galleria-item">💅</div>
-            <div class="galleria-item">💖</div>
-            <div class="galleria-item">✨</div>
-            <div class="galleria-item">🌸</div>
-            <div class="galleria-item">💅</div>
-            <div class="galleria-item">🎀</div>
-        </div>
-    </section>
-
-    <section id="prenota" class="prenota">
-        <h2>Prenota il tuo appuntamento</h2>
-        <form id="form-prenota">
-            <input type="text" placeholder="Nome e cognome" required>
-            <input type="tel" placeholder="Telefono" required>
-            <select required>
-                <option value="" disabled selected>Scegli un servizio</option>
-                <option>Manicure classica</option>
-                <option>Ricostruzione gel</option>
-                <option>Pedicure spa</option>
-                <option>Nail art</option>
-            </select>
-            <div class="prenota-riga">
-                <input type="date" required>
-                <input type="time" required>
+        <section class="lavori" id="lavori">
+            <div class="sezione">
+                <h2>Idee per la prossima volta</h2>
+                <p>Porta una foto o parti da qui: colore e forma si decidono insieme.</p>
+                <div class="set-griglia" id="set"></div>
             </div>
-            <button type="submit">Invia richiesta</button>
-        </form>
-        <div id="prenota-successo" class="prenota-successo" hidden>
-            <p>✅ Richiesta inviata! Ti confermeremo l'appuntamento a breve.</p>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <p>💅 Shoganails: riproduzione demo per portfolio, nessun dato viene inviato realmente.</p>
+        <section class="sezione prenota" id="prenota">
+            <div class="prenota-intro">
+                <h2>Prenota il tuo appuntamento</h2>
+                <p>Vedi solo gli orari in cui il trattamento ci sta per intero.</p>
+                <div class="riepilogo" aria-live="polite">
+                    <strong id="riep-servizio"></strong>
+                    <span id="riep-quando"></span>
+                    <span id="riep-prezzo"></span>
+                </div>
+            </div>
+
+            <form id="modulo">
+                <fieldset>
+                    <legend>Trattamento</legend>
+                    <div class="scelte" id="scelta-servizio"></div>
+                    <label class="extra"><input type="checkbox" id="arte"> Aggiungi la nail art (+10 CHF, 15 minuti in più)</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Giorno</legend>
+                    <div class="scelte giorni" id="scelta-giorno"></div>
+                </fieldset>
+                <fieldset>
+                    <legend>Orario</legend>
+                    <div class="scelte ore" id="scelta-ora"></div>
+                </fieldset>
+                <fieldset class="dati">
+                    <legend>I tuoi dati</legend>
+                    <label>Nome <input type="text" id="nome" autocomplete="off" maxlength="40" required></label>
+                    <label>Telefono <input type="tel" id="telefono" autocomplete="off" maxlength="20" required></label>
+                    <small>È una demo: puoi inventarli, non vengono inviati a nessuno.</small>
+                </fieldset>
+                <button class="bottone" type="submit">Invia la richiesta</button>
+            </form>
+
+            <div class="fatto" id="fatto" tabindex="-1" hidden>
+                <h3>Richiesta inviata</h3>
+                <p id="fatto-testo"></p>
+                <p>Ora guarda cosa vede la titolare: la tua richiesta è già tra quelle da confermare.</p>
+                <a class="bottone" href="../shoganails-app-demo/index.html">Apri il pannello del salone</a>
+                <button type="button" class="link" id="altra">Fai un'altra prova</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="piede">
+        <span class="marchio">Shoganails</span>
+        <p>Riproduzione demo per il portfolio di Francesco Folino. Nessun dato viene inviato.</p>
     </footer>
 
+    <script src="comune.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
